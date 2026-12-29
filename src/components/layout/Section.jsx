@@ -2,9 +2,9 @@ import { cn } from '@/utils/cn';
 
 const SECTION_SPACING = {
   none: 'py-0',
-  sm: 'py-section-sm',
-  default: 'py-section',
-  lg: 'py-section-lg',
+  sm: 'py-5 md:py-section-sm',
+  default: 'py-6 md:py-section',
+  lg: 'py-7 md:py-section-lg',
 };
 
 const SECTION_SURFACES = {

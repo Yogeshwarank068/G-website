@@ -5,7 +5,7 @@
  */
 export const RATING_PAGE_DATA = {
   eyebrow: 'CII-GreenCo Rating System',
-  title: 'Holistic 1,000-Point Environmental Framework.',
+  title: 'Holistic Environmental Framework.',
   description:
     'A voluntary, performance-based life-cycle assessment guiding manufacturing facilities, railways, and service campuses toward world-class sustainability.',
   recognitionTiers: [
@@ -211,4 +211,36 @@ export const RATING_PAGE_DATA = {
       },
     },
   },
+  faqs: [
+    {
+      question: 'Who is eligible to apply for the CII GreenCo Rating?',
+      answer:
+        'Manufacturing plants, Indian Railway units, airports, and service facilities are eligible. Existing units need a minimum of 3 years in operation, while new setups require 2 years of operational data.',
+    },
+    {
+      question: 'What are the GreenCo rating levels and score thresholds?',
+      answer:
+        'Facilities are evaluated across 1,000 points and awarded Bronze (350–449 pts), Silver (450–549 pts), Gold (550–649 pts), Platinum (650–749 pts), or Platinum+ (750+ pts).',
+    },
+    {
+      question: 'How long does the certification process take?',
+      answer:
+        'The typical GreenCo certification cycle takes 3–5 months (up to 6 months), covering registration, a 2-day advanced training workshop, handholding visits, final assessment, and the Judges’ Panel review.',
+    },
+    {
+      question: 'How long is a GreenCo rating valid?',
+      answer:
+        'A GreenCo rating is valid for 3 years from the date of award, with annual sustenance reviews. The annual physical sustenance review fee note is ₹30,000 + GST as applicable.',
+    },
+    {
+      question: 'How does a unit register for GreenCo Rating?',
+      answer:
+        'Units can register online via the official GreenCo assessment portal or submit the downloadable official enrollment form by email to CII-Sohrabji Godrej Green Business Centre.',
+    },
+    {
+      question: 'Are there state regulatory incentives for GreenCo-rated units?',
+      answer:
+        'Yes. Under the joint RSPCB–CII GreenCo Program in Rajasthan, Bronze to Platinum rated units are eligible for 5% to 50% consent fee reductions and +1 year consent extension with auto-renewal (subject to compliance). CII also holds an MoU with KSPCB in Karnataka.',
+    },
+  ],
 };

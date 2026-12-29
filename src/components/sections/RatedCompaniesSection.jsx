@@ -1,290 +1,155 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/animations/Reveal';
-import { SectionHeading } from '@/components/sections/SectionHeading';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { MOTION_DURATION, MOTION_EASE } from '@/constants/motion';
 import { ROUTES } from '@/constants/routes';
 import { RECENT_RATED_COMPANIES } from '@/data/home';
-import { cn } from '@/utils/cn';
 
-const TIER_FILTERS = ['All', 'Platinum+', 'Platinum', 'Gold & Silver'];
+const PLATINUM_COMPANIES = RECENT_RATED_COMPANIES.filter(
+  (item) => item.tier === 'Platinum+' || item.tier === 'Platinum'
+);
 
-const TIER_BADGE_VARIANT = {
-  'Platinum+': 'forest',
-  Platinum: 'emerald',
-  Gold: 'gold',
-  Silver: 'silver',
-};
+const TAILARK_STATS = [
+  {
+    value: '1,000',
+    suffix: '+',
+    title: 'GreenCo Rated Companies',
+    description: 'Verified life-cycle assessments across India.',
+  },
+  {
+    value: '1,500',
+    suffix: '+',
+    title: 'Working on GreenCo',
+    description: 'Manufacturing & service units nationwide.',
+  },
+  {
+    value: '₹5,136',
+    suffix: ' Cr',
+    title: 'Savings Achieved',
+    description: 'Verified resource gains across 20.4 GWp RE.',
+  },
+];
 
 /**
- * Compact Gen-Z international editorial Rated Companies showcase featuring a
- * spring-filtered compact micro-grid paired with an interactive tilted Spotlight stage
- * and ticker strip. Preserves semantic article elements for all 9 verified facilities.
+ * Recent GreenCo Rated Companies section styled after @tailark/stats-2:
+ * dark-surface editorial header, Platinum+ & Platinum company showcase
+ * (without displaying tier labels), and a 3-column stats strip.
  */
 export function RatedCompaniesSection() {
-  const [selectedTier, setSelectedTier] = useState('All');
-  const [spotlightId, setSpotlightId] = useState(RECENT_RATED_COMPANIES[0].id);
-
-  const filteredCompanies = RECENT_RATED_COMPANIES.filter((item) => {
-    if (selectedTier === 'All') return true;
-    if (selectedTier === 'Gold & Silver') return item.tier === 'Gold' || item.tier === 'Silver';
-    return item.tier === selectedTier;
-  });
-
-  const activeSpotlight =
-    filteredCompanies.find((entry) => entry.id === spotlightId) ||
-    filteredCompanies[0] ||
-    RECENT_RATED_COMPANIES[0];
-
   return (
     <Section
       id="rated-companies"
-      surface="mist"
+      surface="dark"
       spacing="lg"
-      className="relative overflow-hidden border-t border-border/60"
+      className="relative overflow-hidden border-t border-white/10"
     >
-      {/* Oversized Subtle Editorial Watermark */}
+      {/* Ambient emerald radial glow */}
       <div
-        className="pointer-events-none absolute -right-10 top-8 select-none font-display text-[7rem] font-extrabold tracking-tighter text-forest opacity-5 sm:text-[11rem]"
+        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[120px]"
         aria-hidden="true"
-      >
-        GREENCO
-      </div>
+      />
 
-      <Container size="wide" className="relative z-10 space-y-10">
-        {/* Header Row + Motion-Pill Tier Filter */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <Reveal>
-            <SectionHeading
-              eyebrow="GreenCo Rated Leaders"
-              title="Recent GreenCo Rated Companies."
-              description="Leading Indian industrial plants and service campuses verified under CII-GreenCo environmental standards."
-            />
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <div
-              role="tablist"
-              aria-label="Filter rated companies by tier"
-              className="flex flex-wrap gap-1 rounded-full border border-border bg-white/90 p-1.5 shadow-xs backdrop-blur-sm"
-            >
-              {TIER_FILTERS.map((tier) => {
-                const isSelected = selectedTier === tier;
-                return (
-                  <button
-                    key={tier}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => {
-                      setSelectedTier(tier);
-                      const firstMatch = RECENT_RATED_COMPANIES.find((item) => {
-                        if (tier === 'All') return true;
-                        if (tier === 'Gold & Silver') {
-                          return item.tier === 'Gold' || item.tier === 'Silver';
-                        }
-                        return item.tier === tier;
-                      });
-                      if (firstMatch) setSpotlightId(firstMatch.id);
-                    }}
-                    className={cn(
-                      'relative rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                      isSelected ? 'text-white' : 'text-foreground-secondary hover:text-forest'
-                    )}
-                  >
-                    {isSelected && (
-                      <motion.span
-                        layoutId="ratedTierPill"
-                        transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-forest shadow-xs"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span className="relative z-10">{tier}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </Reveal>
-        </div>
-
-        {/* Gen-Z Editorial Asymmetric Stage: Compact Tilted Spotlight + Sleek Micro-Card Index */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left: Compact Kinetic Facility Spotlight */}
-          <div className="lg:sticky lg:top-28 lg:col-span-4">
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#14532D]/15 bg-[#12261A] p-6 text-white shadow-[0_28px_60px_-24px_rgba(18,38,26,0.5)]">
-              <div
-                className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#4ADE80]/15 blur-2xl"
-                aria-hidden="true"
-              />
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeSpotlight.id}
-                  initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.98 }}
-                  transition={{ duration: MOTION_DURATION.fast, ease: MOTION_EASE.standard }}
-                  className="relative z-10 flex flex-col items-center text-center"
-                >
-                  {/* Compact Tilted Cropped Card Image */}
-                  <div className="w-48 overflow-hidden rounded-2xl border border-white/20 bg-white shadow-xl transition-transform duration-500 hover:rotate-0 sm:w-52 lg:-rotate-1">
-                    <img
-                      src={activeSpotlight.image}
-                      alt={`${activeSpotlight.company} — ${activeSpotlight.tier} Spotlight`}
-                      width={208}
-                      height={208}
-                      decoding="async"
-                      className="h-44 w-full object-cover object-top"
-                    />
-                  </div>
-
-                  <div className="mt-5 flex items-center gap-2">
-                    <span className="rounded-full bg-[#DCFCE7] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#14532D]">
-                      {activeSpotlight.tier}
-                    </span>
-                    <span className="text-[11px] font-medium text-white/75">
-                      {activeSpotlight.sector}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3 font-display text-lg font-bold leading-snug text-white">
-                    {activeSpotlight.company}
-                  </h3>
-
-                  <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-white/80">
-                    <MapPin className="h-3.5 w-3.5 text-[#4ADE80]" aria-hidden="true" />
-                    <span>{activeSpotlight.location}</span>
-                  </p>
-
-                  {activeSpotlight.website && (
-                    <a
-                      href={activeSpotlight.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:border-[#4ADE80]/60 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80]"
-                    >
-                      <span>Visit Company Website</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#4ADE80]" aria-hidden="true" />
-                    </a>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          {/* Right: Compact 3-Column Bento Micro-Cards Grid (Small Crisp Thumbnails) */}
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3 lg:col-span-8">
-            {filteredCompanies.map((entry, idx) => {
-              const isSpotlight = entry.id === activeSpotlight.id;
-              const numCode = String(idx + 1).padStart(2, '0');
-
-              return (
-                <motion.article
-                  key={entry.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{
-                    duration: MOTION_DURATION.fast,
-                    delay: Math.min(idx * 0.03, 0.18),
-                    ease: MOTION_EASE.standard,
-                  }}
-                  onMouseEnter={() => setSpotlightId(entry.id)}
-                  className={cn(
-                    'group rounded-2xl border bg-white transition-all duration-300',
-                    isSpotlight
-                      ? '-translate-y-0.5 border-forest shadow-[0_14px_32px_-16px_rgba(20,83,45,0.28)]'
-                      : 'border-border/90 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-md'
-                  )}
-                >
-                  <a
-                    href={entry.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onFocus={() => setSpotlightId(entry.id)}
-                    aria-label={`Visit ${entry.company} official website`}
-                    className="block h-full rounded-2xl p-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                  {/* Top Compact Row: Small Crisp Cropped Plant Thumb + Tier Badge */}
-                  <div className="flex items-start gap-3">
-                    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-border bg-surface-natural">
-                      <img
-                        src={entry.image}
-                        alt={`${entry.company} — ${entry.tier} Certified`}
-                        width={64}
-                        height={64}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
-                      />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-1.5">
-                        <Badge
-                          variant={TIER_BADGE_VARIANT[entry.tier] || 'mint'}
-                          className="px-2 py-0 text-[10px]"
-                        >
-                          {entry.tier}
-                        </Badge>
-                        <span className="font-mono text-[10px] font-bold text-foreground-muted">
-                          {numCode}
-                        </span>
-                      </div>
-
-                      <h4 className="mt-1.5 line-clamp-2 font-display text-xs font-bold leading-snug text-forest group-hover:text-primary">
-                        {entry.company}
-                      </h4>
-                    </div>
-                  </div>
-
-                  {/* Bottom Micro Metadata Strip */}
-                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-border/70 pt-2.5 text-[11px] text-foreground-secondary">
-                    <span className="inline-flex min-w-0 items-center gap-1 truncate">
-                      <MapPin className="h-3 w-3 shrink-0 text-primary" aria-hidden="true" />
-                      <span className="truncate">{entry.location}</span>
-                    </span>
-                    <ArrowUpRight
-                      className={cn(
-                        'h-3.5 w-3.5 shrink-0 transition-transform duration-fast',
-                        isSpotlight
-                          ? 'translate-x-0.5 -translate-y-0.5 text-forest'
-                          : 'text-foreground-muted group-hover:text-primary'
-                      )}
-                      aria-hidden="true"
-                    />
-                  </div>
-                  </a>
-                </motion.article>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Sleek Bottom Strip + Full Directory Action */}
-        <Reveal delay={0.1} className="flex flex-wrap items-center justify-between gap-4 pt-2">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-foreground-secondary">
-            <span className="inline-flex h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-            <span>
-              Interactive preview across all {RECENT_RATED_COMPANIES.length} featured CII-GreenCo
-              showcase units.
+      <Container size="wide" className="relative z-10 space-y-6 md:space-y-8">
+        {/* Header Row */}
+        <Reveal>
+          <div className="mx-auto max-w-2xl space-y-3 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-300">
+              GreenCo Rated Leaders
             </span>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+              Recent GreenCo Rated Companies.
+            </h2>
+            <p className="text-sm leading-relaxed text-white/70 sm:text-base">
+              Leading Indian industrial plants and service campuses verified under CII-GreenCo
+              environmental standards.
+            </p>
           </div>
+        </Reveal>
 
-          <Button asChild size="lg" className="rounded-full">
+        {/* Platinum+ & Platinum Companies Grid (without tier labels) */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {PLATINUM_COMPANIES.map((entry) => (
+            <article
+              key={entry.id}
+              className="group rounded-2xl border border-white/10 bg-white/[0.03] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/45 hover:bg-white/[0.06]"
+            >
+              <a
+                href={entry.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit ${entry.company} official website`}
+                className="flex h-full flex-col justify-between rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white">
+                    <img
+                      src={entry.image}
+                      alt={entry.company}
+                      width={56}
+                      height={56}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <span className="block truncate text-[11px] font-medium text-emerald-300/90">
+                      {entry.sector}
+                    </span>
+                    <h3 className="mt-1 line-clamp-2 font-display text-sm font-bold leading-snug text-white group-hover:text-emerald-200 sm:text-base">
+                      {entry.company}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between gap-2 pt-1 text-xs text-white/65">
+                  <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+                    <span className="truncate">{entry.location}</span>
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-white/40 transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-300"
+                    aria-hidden="true"
+                  />
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+
+        {/* @tailark/stats-2 3-Column Stats Strip with Vertical Dividers */}
+        <div className="pt-10">
+          <div className="grid grid-cols-1 divide-y divide-white/10 text-center md:grid-cols-3 md:divide-x md:divide-y-0">
+            {TAILARK_STATS.map((stat) => (
+              <div key={stat.title} className="px-6 py-6 md:py-2">
+                <div className="font-display text-4xl font-bold tracking-tight text-white tabular-nums sm:text-5xl">
+                  {stat.value}
+                  <span className="ml-0.5 text-2xl font-semibold text-emerald-400 sm:text-3xl">
+                    {stat.suffix}
+                  </span>
+                </div>
+                <div className="mt-3 text-sm font-semibold text-white">{stat.title}</div>
+                <p className="mt-1 text-xs text-white/65 sm:text-sm">{stat.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom Directory Action */}
+        <div className="flex justify-center pt-2">
+          <Button
+            asChild
+            size="lg"
+            className="rounded-full bg-emerald-400 text-[#0B120E] hover:bg-emerald-300"
+          >
             <Link to={ROUTES.COMPANIES}>
               View All Rated Companies
               <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
-        </Reveal>
+        </div>
       </Container>
     </Section>
   );

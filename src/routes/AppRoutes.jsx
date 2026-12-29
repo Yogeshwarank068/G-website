@@ -7,6 +7,9 @@ import { ROUTES } from '@/constants/routes';
 const HomePage = lazy(() => import('@/pages/Home/HomePage'));
 const AboutPage = lazy(() => import('@/pages/About/AboutPage'));
 const RatingPage = lazy(() => import('@/pages/Rating/RatingPage'));
+const SolutionsPage = lazy(() => import('@/pages/Solutions/SolutionsPage'));
+const ImpactPage = lazy(() => import('@/pages/Impact/ImpactPage'));
+const InitiativesPage = lazy(() => import('@/pages/Initiatives/InitiativesPage'));
 const CompaniesPage = lazy(() => import('@/pages/Companies/CompaniesPage'));
 const ResourcesPage = lazy(() => import('@/pages/Resources/ResourcesPage'));
 const EventsPage = lazy(() => import('@/pages/Events/EventsPage'));
@@ -24,6 +27,9 @@ export function AppRoutes() {
           <Route path={ROUTES.HOME} element={<HomePage />} />
           <Route path={ROUTES.ABOUT} element={<AboutPage />} />
           <Route path={ROUTES.RATING} element={<RatingPage />} />
+          <Route path={ROUTES.SOLUTIONS} element={<SolutionsPage />} />
+          <Route path={ROUTES.IMPACT} element={<ImpactPage />} />
+          <Route path={ROUTES.INITIATIVES} element={<InitiativesPage />} />
           <Route path={ROUTES.COMPANIES} element={<CompaniesPage />} />
           <Route path={ROUTES.RESOURCES} element={<ResourcesPage />} />
           <Route path={ROUTES.EVENTS} element={<EventsPage />} />

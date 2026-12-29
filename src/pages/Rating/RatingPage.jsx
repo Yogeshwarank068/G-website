@@ -25,7 +25,8 @@ import { RATING_PAGE_DATA } from '@/data/rating';
  * Enterprise Benefits & National Scorecard (#scorecard), and State MoUs (#programs).
  */
 export default function RatingPage() {
-  const { recognitionTiers, process, benefits, eligibleSectors, statePrograms } = RATING_PAGE_DATA;
+  const { recognitionTiers, process, benefits, eligibleSectors, statePrograms, faqs } =
+    RATING_PAGE_DATA;
 
   return (
     <>
@@ -40,6 +41,7 @@ export default function RatingPage() {
           { label: 'Specialized Certifications', href: '#certifications' },
           { label: 'Benefits & Scorecard', href: '#scorecard' },
           { label: 'RSPCB & KSPCB Programs', href: '#programs' },
+          { label: 'FAQs', href: '#faqs' },
         ]}
         actions={
           <Button asChild size="lg" variant="secondary" className="rounded-full">
@@ -449,14 +451,43 @@ export default function RatingPage() {
             title="Begin Your Facility’s GreenCo Certification Journey"
             description="Register online or schedule an orientation workshop with CII-Godrej GBC engineers."
             primaryAction={{
-              label: 'Register via Portal',
+              label: 'Apply for GreenCo Rating',
               href: EXTERNAL_PORTALS.PORTAL_LOGIN,
             }}
             secondaryAction={{
-              label: 'Browse Certified Units',
-              to: ROUTES.COMPANIES,
+              label: 'Request a Consultation',
+              to: `${ROUTES.CONTACT}?service=GreenCo+Rating+Registration`,
             }}
           />
+        </Container>
+      </Section>
+
+      {/* Section 6: FAQs (#faqs) */}
+      <Section id="faqs" surface="natural" spacing="lg" className="border-t border-border">
+        <Container size="wide" className="space-y-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Frequently Asked Questions"
+              title="Eligibility, Process & Validity"
+              description="Key answers based on the CII-GreenCo Version 3 framework and certification guidelines."
+            />
+          </Reveal>
+
+          <div className="divide-y divide-border rounded-3xl border border-border bg-white px-6 sm:px-8">
+            {faqs.map((faq) => (
+              <details key={faq.question} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-forest">
+                  <span>{faq.question}</span>
+                  <span className="shrink-0 text-xl font-normal text-primary transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-foreground-secondary">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
         </Container>
       </Section>
     </>

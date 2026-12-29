@@ -37,7 +37,7 @@ export function SmoothScrollProvider({ children }) {
       return undefined;
     }
 
-    const { ScrollTrigger } = getGsap();
+    const { gsap, ScrollTrigger } = getGsap();
     const lenis = new Lenis({
       duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -47,16 +47,15 @@ export function SmoothScrollProvider({ children }) {
     lenisRef.current = lenis;
     lenis.on('scroll', ScrollTrigger.update);
 
-    let animationFrameId = 0;
-    const raf = (time) => {
-      lenis.raf(time);
-      animationFrameId = window.requestAnimationFrame(raf);
+    const updateLenis = (time) => {
+      lenis.raf(time * 1000);
     };
 
-    animationFrameId = window.requestAnimationFrame(raf);
+    gsap.ticker.add(updateLenis);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      window.cancelAnimationFrame(animationFrameId);
+      gsap.ticker.remove(updateLenis);
       lenis.off('scroll', ScrollTrigger.update);
       lenis.destroy();
       lenisRef.current = null;

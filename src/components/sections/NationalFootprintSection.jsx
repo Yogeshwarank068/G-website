@@ -1,24 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, BarChart3, ShieldCheck } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { SectionHeading } from '@/components/sections/SectionHeading';
-import { TextLink } from '@/components/ui/TextLink';
 import { MOTION_EASE } from '@/constants/motion';
-import { ROUTES } from '@/constants/routes';
 import { NATIONAL_SCORECARD_DATA } from '@/data/home';
-import { useCountUp } from '@/hooks/useCountUp';
 import { GSAP_MEDIA_QUERIES, getGsap } from '@/utils/gsap';
 import { cn } from '@/utils/cn';
-
-const DOMAIN_DOT_COLORS = {
-  climate: 'bg-emerald-700',
-  energy: 'bg-amber-700',
-  water: 'bg-teal-700',
-  circularity: 'bg-lime-700',
-};
 
 /**
  * Distinct "from empty space" clip-mask entrance choreography for each dimension.
@@ -172,47 +160,10 @@ function KineticVectorIllustration({ chapterId, accentHex }) {
   );
 }
 
-function SwissLedgerMetric({ item }) {
-  const { elementRef, displayValue } = useCountUp(item.value, {
-    duration: 1.4,
-    decimals: item.decimals,
-  });
-
-  const formattedValue =
-    item.decimals > 0
-      ? Number(displayValue).toFixed(item.decimals)
-      : Number(displayValue).toLocaleString();
-
-  const dotClass = DOMAIN_DOT_COLORS[item.domain] || 'bg-primary';
-
-  return (
-    <div className="group flex flex-col justify-between py-6 transition-colors sm:px-6 sm:py-7">
-      <div className="flex items-center gap-2">
-        <span className={cn('h-2 w-2 rounded-full', dotClass)} aria-hidden="true" />
-        <span className="text-[11px] font-bold uppercase tracking-widest text-foreground-muted">
-          {item.label}
-        </span>
-      </div>
-
-      <div className="mt-4">
-        <div
-          ref={elementRef}
-          className="font-display text-3xl font-semibold tracking-tight tabular-nums text-forest transition-transform duration-fast group-hover:translate-x-0.5 sm:text-[2.2rem]"
-        >
-          {formattedValue}
-        </div>
-        <span className="mt-1 block text-xs font-medium text-foreground-secondary">
-          {item.unit}
-        </span>
-      </div>
-    </div>
-  );
-}
-
 /**
  * Pure transparent editorial Scorecard section built on mask-curtain reveals
- * ("appearing from empty space"), unique per-hover geometric motions on the open
- * right canvas without any boxed card wrapper, and Swiss typographic ledger.
+ * ("appearing from empty space") and unique per-hover geometric motions on the open
+ * right canvas without any boxed card wrapper.
  */
 export function NationalFootprintSection() {
   const sectionRef = useRef(null);
@@ -234,7 +185,6 @@ export function NationalFootprintSection() {
       const ctx = gsap.context(() => {
         const curtains = el.querySelectorAll('[data-scorecard-curtain]');
         const rules = el.querySelectorAll('[data-scorecard-rule]');
-        const rings = el.querySelector('[data-scorecard-rings]');
 
         if (curtains.length) {
           gsap.fromTo(
@@ -273,19 +223,6 @@ export function NationalFootprintSection() {
             }
           );
         }
-
-        if (rings) {
-          gsap.to(rings, {
-            rotation: 45,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.8,
-            },
-          });
-        }
       }, el);
 
       return () => ctx.revert();
@@ -300,80 +237,16 @@ export function NationalFootprintSection() {
       id="national-footprint"
       surface="natural"
       spacing="lg"
-      className="relative overflow-hidden border-t border-border/60"
+      className="relative hidden overflow-hidden border-t border-border/60 md:block"
     >
       <Container size="wide" className="space-y-16">
-        {/* Act 1: Transparent Editorial Title + Sovereign Financial Crest */}
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-          <div data-scorecard-curtain className="lg:col-span-7">
-            <SectionHeading
-              eyebrow={NATIONAL_SCORECARD_DATA.eyebrow}
-              title={NATIONAL_SCORECARD_DATA.title}
-              description={NATIONAL_SCORECARD_DATA.description}
-            />
-          </div>
-
-          <div
-            data-scorecard-curtain
-            className="flex items-center justify-between gap-6 border-l border-border pl-6 lg:col-span-5"
-          >
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-amber-800">
-                <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-                Cumulative Monetary Savings
-              </span>
-              <div className="mt-1 font-display text-4xl font-bold tracking-tight text-forest sm:text-[2.65rem]">
-                {NATIONAL_SCORECARD_DATA.highlightMetric.value}
-              </div>
-              <div className="mt-2">
-                <TextLink to={`${ROUTES.RATING}#scorecard`} showArrow>
-                  View Detailed Scorecard
-                </TextLink>
-              </div>
-            </div>
-
-            <svg
-              data-scorecard-rings
-              viewBox="0 0 96 96"
-              className="h-20 w-20 shrink-0 will-change-transform"
-              aria-hidden="true"
-            >
-              <circle cx="48" cy="48" r="40" fill="none" stroke="#E5EBE6" strokeWidth="5.5" />
-              <circle
-                cx="48"
-                cy="48"
-                r="40"
-                fill="none"
-                stroke="#15803D"
-                strokeWidth="5.5"
-                strokeDasharray="195 252"
-                strokeLinecap="round"
-                transform="rotate(-90 48 48)"
-              />
-              <circle
-                cx="48"
-                cy="48"
-                r="27"
-                fill="none"
-                stroke="#B45309"
-                strokeWidth="5"
-                strokeDasharray="124 170"
-                strokeLinecap="round"
-                transform="rotate(20 48 48)"
-              />
-              <circle
-                cx="48"
-                cy="48"
-                r="15"
-                fill="none"
-                stroke="#0F766E"
-                strokeWidth="4.5"
-                strokeDasharray="68 95"
-                strokeLinecap="round"
-                transform="rotate(-40 48 48)"
-              />
-            </svg>
-          </div>
+        {/* Act 1: Transparent Editorial Title */}
+        <div data-scorecard-curtain className="max-w-3xl">
+          <SectionHeading
+            eyebrow={NATIONAL_SCORECARD_DATA.eyebrow}
+            title={NATIONAL_SCORECARD_DATA.title}
+            description={NATIONAL_SCORECARD_DATA.description}
+          />
         </div>
 
         {/* Expanding Architectural Rule */}
@@ -513,58 +386,6 @@ export function NationalFootprintSection() {
                 </div>
               </motion.div>
             </AnimatePresence>
-          </div>
-        </div>
-
-        {/* Act 3: Unboxed Swiss Hairline Ledger & State Programs */}
-        <div
-          data-scorecard-curtain
-          className="border-b border-t border-border bg-white/60 px-4 py-2 sm:px-6"
-        >
-          <div className="grid grid-cols-2 divide-y divide-border/80 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-            {NATIONAL_SCORECARD_DATA.metrics.slice(0, 4).map((metric) => (
-              <SwissLedgerMetric key={metric.label} item={metric} />
-            ))}
-          </div>
-          <div className="grid grid-cols-2 divide-y divide-border/80 border-t border-border/80 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-            {NATIONAL_SCORECARD_DATA.metrics.slice(4, 8).map((metric) => (
-              <SwissLedgerMetric key={metric.label} item={metric} />
-            ))}
-          </div>
-        </div>
-
-        <div
-          data-scorecard-curtain
-          className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center"
-        >
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest text-white">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <div>
-              <span className="block text-xs font-bold uppercase tracking-widest text-primary">
-                State Regulatory Programs
-              </span>
-              <span className="block text-sm font-medium text-foreground-secondary">
-                Partnering with state pollution control boards for green industrial mandates
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            {NATIONAL_SCORECARD_DATA.programs.map((program) => (
-              <Link
-                key={program.label}
-                to={program.to}
-                className="group inline-flex items-center gap-3 rounded-full border border-border bg-white px-5 py-2.5 text-xs font-semibold text-forest transition-all duration-fast hover:border-forest hover:bg-forest hover:text-white"
-              >
-                <span>{program.label}</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
-            ))}
           </div>
         </div>
       </Container>

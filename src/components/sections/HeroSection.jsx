@@ -1,56 +1,62 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowDown,
-  ArrowRight,
-  Award,
-  Calendar,
-  Droplets,
-  Factory,
-  Leaf,
-  Play,
-  Recycle,
-  TrendingUp,
-} from 'lucide-react';
-import { Container } from '@/components/layout/Container';
-import { HERO_DATA, HERO_FOOTPRINT_METRICS, HERO_OVERLAY_CARDS } from '@/data/home';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
+import { ROUTES } from '@/constants/routes';
+import { HERO_DATA } from '@/data/home';
 import { useCountUp } from '@/hooks/useCountUp';
 import { GSAP_MEDIA_QUERIES, getGsap } from '@/utils/gsap';
-import { cn } from '@/utils/cn';
 
-function HeroMetricTile({ metric }) {
-  const { elementRef, displayValue } = useCountUp(metric.value, { duration: 1.4 });
+/**
+ * 6 verified GreenCo footprint metrics (values & names only).
+ */
+const HERO_SIX_METRICS = [
+  { value: '1,500+', numericValue: 1500, suffix: '+', label: 'Companies Working on GreenCo' },
+  { value: '1,000+', numericValue: 1000, suffix: '+', label: 'GreenCo Rated Companies' },
+  { value: '150', numericValue: 150, label: 'SMEs Working on GreenCo' },
+  { value: '120', numericValue: 120, label: 'GreenCo Rated SMEs' },
+  { value: '102', numericValue: 102, label: 'Indian Railway Units' },
+  { value: '₹5,136 Cr', numericValue: 5136, prefix: '₹', suffix: ' Cr', label: 'Savings Achieved' },
+];
+
+function MobileAnimatedMetric({ metric, index }) {
+  const { elementRef, displayValue } = useCountUp(metric.numericValue, { duration: 1.4 });
 
   return (
-    <div className="flex flex-col border-l border-border pl-5 first:border-l-0 first:pl-0">
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+    >
       <span
         ref={elementRef}
-        className="font-display text-2xl font-bold tracking-tight text-forest sm:text-3xl"
+        className="block font-display text-2xl font-bold tracking-tight tabular-nums text-forest sm:text-3xl"
       >
         {metric.prefix ?? ''}
         {Number(displayValue).toLocaleString()}
         {metric.suffix ?? ''}
       </span>
-      <span className="mt-1 text-xs font-semibold text-foreground sm:text-sm">{metric.label}</span>
-      <span className="mt-0.5 text-xs text-foreground-muted">{metric.helper}</span>
-    </div>
+      <span className="mt-1 block text-xs font-semibold text-neutral-800 sm:text-sm">
+        {metric.label}
+      </span>
+    </motion.div>
   );
 }
 
 /**
- * EcoVadis-inspired full-bleed background video hero that pins and shrinks smoothly
- * into a centered rounded showcase surrounded by authentic GreenCo floating data cards,
- * with seamless bidirectional scroll reversal and responsive fallback.
+ * Responsive full-bleed background video hero:
+ * - Step 1 on scroll (desktop): shrinks into a centered circle with larger CII | GreenCo logos.
+ * - Step 2 on further scroll (desktop): moves the circle to the left and reveals 6 metrics on the right.
+ * - Mobile / Tablet: full-screen video followed by a clean responsive circle + 6-metric grid.
  */
 export function HeroSection() {
   const pinStageRef = useRef(null);
-  const [activeAnnouncementIdx, setActiveAnnouncementIdx] = useState(0);
   const [activeSceneIdx, setActiveSceneIdx] = useState(0);
+  const [activeEventIdx, setActiveEventIdx] = useState(0);
 
-  const announcements = HERO_DATA.announcements;
-  const activeAnnouncement = announcements[activeAnnouncementIdx];
   const reelScenes = HERO_DATA.video.reel;
-  const activeScene = reelScenes[activeSceneIdx];
+  const announcements = HERO_DATA.announcements;
 
   // Auto-cycle the 4 real-world GreenCo sustainability video frames seamlessly
   useEffect(() => {
@@ -60,182 +66,173 @@ export function HeroSection() {
     return () => window.clearInterval(reelTimer);
   }, [reelScenes.length]);
 
-  // Auto-cycle the 3 official https://greenco.in/index.php announcements subtly
+  // Auto-cycle the 3 Events & Forums slides on mobile
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActiveAnnouncementIdx((prev) => (prev + 1) % announcements.length);
-    }, 5500);
-    return () => window.clearInterval(timer);
+    const eventTimer = window.setInterval(() => {
+      setActiveEventIdx((prev) => (prev + 1) % announcements.length);
+    }, 4000);
+    return () => window.clearInterval(eventTimer);
   }, [announcements.length]);
 
   useEffect(() => {
     const stageEl = pinStageRef.current;
     if (!stageEl) return undefined;
 
-    const { gsap } = getGsap();
+    const { gsap, ScrollTrigger } = getGsap();
     const mm = gsap.matchMedia();
 
-    // Desktop scroll-driven pin, shrink, card reveal, and seamless reverse playback
+    // Desktop 2-step continuous scroll choreography:
+    // Full-bleed video -> centered circle + logos -> left-shifted circle + 6 metrics -> unpin into next section
     mm.add(GSAP_MEDIA_QUERIES.desktopMotion, () => {
-      const ctx = gsap.context(() => {
-        const mediaFrame = stageEl.querySelector('[data-hero-media-frame]');
-        const videoLayer = stageEl.querySelector('[data-hero-video-layer]');
-        const scrimLayer = stageEl.querySelector('[data-hero-scrim]');
-        const introLayer = stageEl.querySelector('[data-hero-intro]');
-        const cardsStage = stageEl.querySelector('[data-hero-cards]');
-        const overlayCards = stageEl.querySelectorAll('[data-overlay-card]');
-        const introItems = stageEl.querySelectorAll('[data-hero-enter]');
+      const mediaFrame = stageEl.querySelector('[data-hero-media-frame]');
+      const videoLayer = stageEl.querySelector('[data-hero-video-layer]');
+      const scrimLayer = stageEl.querySelector('[data-hero-scrim]');
+      const heroIntro = stageEl.querySelector('[data-hero-intro]');
+      const centerLogo = stageEl.querySelector('[data-hero-circle-logo]');
+      const rightMetrics = stageEl.querySelector('[data-hero-right-metrics]');
+      const metricItems = stageEl.querySelectorAll('[data-hero-metric-item]');
 
-        // Reset initial container geometry before timeline setup
-        if (mediaFrame) {
-          gsap.set(mediaFrame, {
-            width: '100%',
-            height: '100%',
-            borderRadius: '0px',
-            boxShadow: '0 0 0 rgba(14, 27, 18, 0)',
-          });
-        }
-        if (cardsStage) {
-          gsap.set(cardsStage, { autoAlpha: 0 });
-        }
+      const getCircleDiameter = () =>
+        Math.round(Math.min(window.innerWidth * 0.42, window.innerHeight * 0.66));
 
-        // Subtle initial hero load entrance
-        if (introItems.length) {
-          gsap.fromTo(
-            introItems,
-            { y: 24, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.9,
-              stagger: 0.08,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity',
-            }
-          );
-        }
-
-        // Master bidirectional ScrollTrigger timeline
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: stageEl,
-            start: 'top top',
-            end: '+=165%',
-            scrub: 0.65,
-            pin: true,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
+      if (mediaFrame) {
+        gsap.set(mediaFrame, {
+          width: '100%',
+          height: '100%',
+          x: 0,
+          borderRadius: '0px',
+          boxShadow: '0 0 0 rgba(14, 27, 18, 0)',
         });
+      }
+      if (centerLogo) {
+        gsap.set(centerLogo, { autoAlpha: 0, scale: 0.9, x: 0 });
+      }
+      if (heroIntro) {
+        gsap.set(heroIntro, { autoAlpha: 1, y: 0 });
+      }
+      if (rightMetrics) {
+        gsap.set(rightMetrics, { autoAlpha: 0, x: 40 });
+      }
+      if (metricItems.length) {
+        gsap.set(metricItems, { opacity: 0, y: 20 });
+      }
 
-        // Step 1: Intro text & bottom cards gracefully fade upward
-        if (introLayer) {
-          tl.to(
-            introLayer,
-            {
-              autoAlpha: 0,
-              y: -48,
-              ease: 'power2.inOut',
-              duration: 0.34,
-            },
-            0
-          );
-        }
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: stageEl,
+          start: 'top top',
+          end: '+=190%',
+          scrub: 0.6,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
 
-        // Step 2: Lighten dark vignette slightly as video shrinks onto clean light canvas
-        if (scrimLayer) {
-          tl.to(
-            scrimLayer,
-            {
-              opacity: 0.5,
-              ease: 'power2.inOut',
-              duration: 0.45,
-            },
-            0.08
-          );
-        }
+      // Step 1 (0 -> 0.44): Fade out intro text, shrink full-bleed video into a centered circle & reveal CII | GreenCo logos
+      if (heroIntro) {
+        tl.to(heroIntro, { autoAlpha: 0, y: -16, ease: 'power2.out', duration: 0.18 }, 0);
+      }
+      if (scrimLayer) {
+        tl.to(scrimLayer, { opacity: 0.5, ease: 'power2.inOut', duration: 0.36 }, 0);
+      }
 
-        // Step 3: Smoothly shrink centered full-bleed video box into a rounded square card
-        if (mediaFrame) {
-          tl.to(
-            mediaFrame,
-            {
-              width: 'clamp(380px, 34vw, 480px)',
-              height: 'clamp(390px, 56vh, 490px)',
-              borderRadius: '32px',
-              boxShadow: '0 24px 64px -16px rgba(14, 27, 18, 0.25)',
-              ease: 'power2.inOut',
-              duration: 0.56,
-            },
-            0.06
-          );
-        }
+      if (mediaFrame) {
+        tl.to(
+          mediaFrame,
+          {
+            width: getCircleDiameter,
+            height: getCircleDiameter,
+            borderRadius: '50%',
+            boxShadow: '0 24px 64px -16px rgba(14, 27, 18, 0.25)',
+            ease: 'power2.inOut',
+            duration: 0.44,
+          },
+          0
+        );
+      }
 
-        if (videoLayer) {
-          tl.fromTo(
-            videoLayer,
-            { scale: 1.04 },
-            {
-              scale: 1,
-              ease: 'power2.inOut',
-              duration: 0.56,
-            },
-            0.06
-          );
-        }
+      if (videoLayer) {
+        tl.fromTo(
+          videoLayer,
+          { scale: 1.04 },
+          { scale: 1, ease: 'power2.inOut', duration: 0.44 },
+          0
+        );
+      }
 
-        // Step 4: Reveal authentic GreenCo overlay detail cards over & around the shrunken video
-        if (cardsStage) {
-          tl.to(
-            cardsStage,
-            {
-              autoAlpha: 1,
-              duration: 0.2,
-              ease: 'power1.out',
-            },
-            0.42
-          );
-        }
+      if (centerLogo) {
+        tl.to(
+          centerLogo,
+          { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'power2.out' },
+          0.24
+        );
+      }
 
-        if (overlayCards.length) {
-          tl.fromTo(
-            overlayCards,
-            {
-              opacity: 0,
-              y: 28,
-              scale: 0.92,
-            },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              stagger: 0.06,
-              duration: 0.38,
-              ease: 'power3.out',
-            },
-            0.44
-          );
-        }
+      // Step 2 (0.48 -> 0.94): Glide circle to the left and reveal 6 metrics on the right
+      if (mediaFrame) {
+        tl.to(
+          mediaFrame,
+          {
+            x: () => Math.round(-window.innerWidth * 0.2),
+            ease: 'power2.inOut',
+            duration: 0.38,
+          },
+          0.48
+        );
+      }
 
-        // Slight hold at peak composition before releasing into page sections
-        tl.to({}, { duration: 0.16 });
-      }, stageEl);
+      if (rightMetrics) {
+        tl.to(
+          rightMetrics,
+          {
+            autoAlpha: 1,
+            x: 0,
+            duration: 0.28,
+            ease: 'power2.out',
+          },
+          0.6
+        );
+      }
 
-      return () => ctx.revert();
+      if (metricItems.length) {
+        tl.to(
+          metricItems,
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.05,
+            duration: 0.24,
+            ease: 'power3.out',
+          },
+          0.62
+        );
+      }
+
+      // Brief settle (0.94 -> 1.0) before unpinning smoothly into the second section
+      tl.to({}, { duration: 0.06 }, 0.94);
+
+      const rafId = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+
+      return () => {
+        window.cancelAnimationFrame(rafId);
+      };
     });
 
     return () => mm.revert();
   }, []);
 
   return (
-    <section aria-label="GreenCo Hero Showcase" className="relative bg-[#F7F9F5]">
-      {/* Pinned Full-Bleed -> Shrunken Showcase Stage */}
+    <section aria-label="GreenCo Hero Showcase" className="relative w-full overflow-x-clip bg-white">
+      {/* Pinned Full-Bleed -> Circular Showcase Stage */}
       <div
         ref={pinStageRef}
         data-hero-stage
-        className="relative flex min-h-[680px] w-full items-center justify-center overflow-hidden bg-[#F7F9F5] lg:h-screen"
+        className="relative flex h-[100dvh] min-h-[560px] w-full items-center justify-center overflow-hidden bg-white lg:h-screen"
       >
-        {/* Centered Shrinking Background Video Container */}
+        {/* Centered Shrinking Circular Background Video Container */}
         <div
           data-hero-media-frame
           className="absolute inset-0 m-auto h-full w-full overflow-hidden bg-[#0E1B12]"
@@ -253,10 +250,9 @@ export function HeroSection() {
                   preload={idx === 0 ? 'auto' : 'metadata'}
                   poster={idx === 0 ? HERO_DATA.video.poster : undefined}
                   aria-label={scene.label}
-                  className={cn(
-                    'absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 ease-out',
+                  className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 ease-out ${
                     isActive ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
-                  )}
+                  }`}
                 >
                   <source src={scene.src} type="video/mp4" />
                 </video>
@@ -264,415 +260,157 @@ export function HeroSection() {
             })}
           </div>
 
-          {/* Balanced natural botanical vignette for crisp text contrast over sunlit horizon */}
+          {/* Balanced natural botanical vignette */}
           <div
             data-hero-scrim
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09150E]/70 via-[#0B1A12]/50 to-[#09150E]/75"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09150E]/45 via-[#0B1A12]/35 to-[#09150E]/65"
             aria-hidden="true"
           />
+
+          {/* Desktop: CII | GreenCo Logos centered inside the shrinking circle */}
+          <div
+            data-hero-circle-logo
+            className="pointer-events-none absolute inset-0 z-30 hidden items-center justify-center lg:flex"
+          >
+            <div className="flex items-center justify-center gap-4 px-6 xl:gap-5">
+              <img
+                src="/logos/cii.png"
+                alt="Confederation of Indian Industry"
+                width={176}
+                height={41}
+                className="h-9 w-auto shrink-0 object-contain brightness-0 invert drop-shadow-lg xl:h-11"
+              />
+              <span className="h-10 w-px shrink-0 bg-white/45 xl:h-12" aria-hidden="true" />
+              <img
+                src="/logos/greenco-logo.png"
+                alt="GreenCo"
+                width={80}
+                height={80}
+                className="h-12 w-12 shrink-0 object-contain drop-shadow-lg xl:h-16 xl:w-16"
+              />
+            </div>
+          </div>
         </div>
 
-        {/* Initial Full-Bleed Hero Foreground (Fades upward seamlessly on scroll) */}
+        {/* Accessible screen-reader heading while keeping initial hero video unobstructed */}
+        <h1 className="sr-only">CII GreenCo</h1>
+
+        {/* Desktop (lg+): Middle-Left-Bottom Headline + Explore More CTA */}
         <div
           data-hero-intro
-          className="relative z-20 flex h-full w-full flex-col justify-between px-4 pb-8 pt-24 sm:px-8 sm:pb-10 sm:pt-28 lg:px-12 lg:pt-28"
+          className="pointer-events-none absolute inset-x-0 bottom-16 z-30 hidden px-8 lg:block xl:bottom-20 xl:px-14"
         >
-          {/* Centered Main Headline + Dual Pill CTAs */}
-          <div className="mx-auto my-auto flex max-w-4xl flex-col items-center text-center">
-            <p
-              data-hero-enter
-              className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/30 px-4 py-1.5 text-xs font-medium tracking-wide text-white/95 backdrop-blur-md"
-            >
-              <Leaf className="h-3.5 w-3.5 text-[#4ADE80]" aria-hidden="true" />
-              <span>{HERO_DATA.eyebrow}</span>
-            </p>
-
-            <h1
-              data-hero-enter
-              className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white drop-shadow-sm sm:text-5xl lg:text-[4rem] xl:text-[4.35rem]"
-            >
+          <div className="pointer-events-auto max-w-2xl">
+            <p className="font-display text-3xl font-semibold leading-snug tracking-tight text-white drop-shadow-md xl:text-4xl">
               {HERO_DATA.headline}
-            </h1>
-
-            <p
-              data-hero-enter
-              className="mt-5 max-w-2xl text-sm font-normal leading-relaxed text-white/90 sm:text-base lg:text-lg"
-            >
-              {HERO_DATA.subheadline}
             </p>
-
-            <div
-              data-hero-enter
-              className="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4"
-            >
-              <a
-                href={HERO_DATA.primaryCta.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#22C55E] px-6 py-3.5 text-sm font-semibold text-[#0B1910] shadow-lg transition-all duration-fast hover:-translate-y-0.5 hover:bg-[#4ADE80] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <span>{HERO_DATA.primaryCta.label}</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </a>
-
+            <div className="mt-5">
               <Link
-                to={HERO_DATA.secondaryCta.to}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#DCFCE7] px-6 py-3.5 text-sm font-semibold text-[#14532D] shadow-lg transition-all duration-fast hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                to={ROUTES.RATING}
+                className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-fast hover:-translate-y-0.5 hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                <span>{HERO_DATA.secondaryCta.label}</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
+                <span>Explore more</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-            </div>
-          </div>
-
-          {/* Bottom Row: Video Card + Scroll Ring + Official 2026 Events Switcher */}
-          <div
-            data-hero-enter
-            className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end"
-          >
-            {/* Bottom-left Interactive 4-Frame Reel Widget + Video Archive Link */}
-            <div className="hidden items-center gap-3 rounded-xl border border-white/25 bg-black/50 p-2.5 pr-4 text-left backdrop-blur-md md:inline-flex">
-              <Link
-                to={HERO_DATA.video.href}
-                aria-label="Open GreenCo Video Archive"
-                className="group relative h-14 w-24 shrink-0 overflow-hidden rounded-lg"
-              >
-                <img
-                  src={HERO_DATA.video.poster}
-                  alt="GreenCo facility aerial preview"
-                  width={96}
-                  height={56}
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-base group-hover:scale-105"
-                />
-                <span className="absolute inset-0 flex items-center justify-center bg-black/30">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#14532D] shadow">
-                    <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  </span>
-                </span>
-              </Link>
-
-              <div className="min-w-[165px]">
-                <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-wider text-[#4ADE80]">
-                  <span>
-                    Scene 0{activeSceneIdx + 1} / 0{reelScenes.length}
-                  </span>
-                  <Link to={HERO_DATA.video.href} className="text-white/75 hover:text-white">
-                    Archive →
-                  </Link>
-                </div>
-                <span className="mt-0.5 block truncate text-xs font-semibold text-white">
-                  {activeScene.label}
-                </span>
-                <div
-                  role="tablist"
-                  aria-label="Hero sustainability scenes"
-                  className="mt-2 flex items-center gap-1.5"
-                >
-                  {reelScenes.map((scene, idx) => (
-                    <button
-                      key={scene.id}
-                      type="button"
-                      role="tab"
-                      aria-label={`Play ${scene.label}`}
-                      aria-selected={idx === activeSceneIdx}
-                      onClick={() => setActiveSceneIdx(idx)}
-                      className={cn(
-                        'h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white',
-                        idx === activeSceneIdx ? 'w-7 bg-[#4ADE80]' : 'w-3 bg-white/35 hover:bg-white/65'
-                      )}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Center Circular Scroll Ring */}
-            <div
-              className="hidden flex-col items-center gap-1.5 text-white/80 lg:flex"
-              aria-hidden="true"
-            >
-              <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/25 backdrop-blur-sm">
-                <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full -rotate-90">
-                  <circle
-                    cx="24"
-                    cy="24"
-                    r="21"
-                    fill="none"
-                    stroke="rgba(34,197,94,0.85)"
-                    strokeWidth="2"
-                    strokeDasharray="44 132"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <ArrowDown className="h-4 w-4 animate-bounce text-white" />
-              </div>
-              <span className="text-[10px] font-medium uppercase tracking-widest text-white/75">
-                Scroll
-              </span>
-            </div>
-
-            {/* Bottom-right Official 2026 Events Card */}
-            <div className="w-full max-w-xs rounded-xl border border-black/10 bg-white/95 p-3.5 text-left text-foreground shadow-xl backdrop-blur-md">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                    <Calendar className="h-3 w-3" aria-hidden="true" />
-                    {activeAnnouncement.date}
-                  </span>
-                  {activeAnnouncement.external ? (
-                    <a
-                      href={activeAnnouncement.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1 block text-xs font-bold leading-snug text-forest hover:text-primary"
-                    >
-                      {activeAnnouncement.title}
-                    </a>
-                  ) : (
-                    <Link
-                      to={activeAnnouncement.href}
-                      className="mt-1 block text-xs font-bold leading-snug text-forest hover:text-primary"
-                    >
-                      {activeAnnouncement.title}
-                    </Link>
-                  )}
-                  <p className="mt-0.5 line-clamp-1 text-[11px] text-foreground-secondary">
-                    {activeAnnouncement.subtitle}
-                  </p>
-                </div>
-              </div>
-
-              {/* Carousel Dots */}
-              <div className="mt-2.5 flex items-center justify-between border-t border-border pt-2">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-foreground-muted">
-                  {activeAnnouncement.tag}
-                </span>
-                <div className="flex items-center gap-1.5" role="tablist" aria-label="Events">
-                  {announcements.map((item, idx) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-label={`Show ${item.title}`}
-                      aria-selected={idx === activeAnnouncementIdx}
-                      onClick={() => setActiveAnnouncementIdx(idx)}
-                      className={cn(
-                        'h-1.5 rounded-full transition-all duration-fast',
-                        idx === activeAnnouncementIdx
-                          ? 'w-4 bg-forest'
-                          : 'w-1.5 bg-border-strong hover:bg-primary/50'
-                      )}
-                    />
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
         </div>
 
-        {/* Floating Original GreenCo Cards Stage (Desktop scroll-pinned showcase) */}
+        {/* Mobile (< lg): Centered Permanent Events & Forums + Slideshow (No Progress Bar) + Plain All Events Link */}
+        <div className="absolute inset-0 z-30 flex items-center justify-center px-6 lg:hidden">
+          <div className="mx-auto w-full max-w-md text-center text-white">
+            <span className="block text-xs font-bold uppercase tracking-widest text-[#86EFAC]">
+              Events &amp; Forums
+            </span>
+
+            <div className="mt-4 flex min-h-[120px] items-center justify-center">
+              <AnimatePresence mode="wait">
+                {(() => {
+                  const activeEvent = announcements[activeEventIdx];
+                  const slideBody = (
+                    <motion.div
+                      key={activeEvent.id}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.35, ease: 'easeOut' }}
+                      className="text-center"
+                    >
+                      <span className="block text-xs font-semibold text-[#DCFCE7]">
+                        {activeEvent.date}
+                      </span>
+                      <h2 className="mt-1.5 font-display text-xl font-bold leading-snug text-white">
+                        {activeEvent.title}
+                      </h2>
+                      <p className="mt-2 text-sm leading-relaxed text-white/85">
+                        {activeEvent.subtitle}
+                      </p>
+                    </motion.div>
+                  );
+
+                  return activeEvent.external ? (
+                    <a
+                      key={activeEvent.id}
+                      href={activeEvent.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block"
+                    >
+                      {slideBody}
+                    </a>
+                  ) : (
+                    <Link key={activeEvent.id} to={activeEvent.href} className="block">
+                      {slideBody}
+                    </Link>
+                  );
+                })()}
+              </AnimatePresence>
+            </div>
+
+            <div className="mt-5">
+              <Link
+                to={ROUTES.EVENTS}
+                className="inline-block text-sm font-semibold text-white underline underline-offset-4 transition-opacity hover:opacity-80"
+              >
+                All Events
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop Step 2: 6 Values & Names on the Right */}
         <div
-          data-hero-cards
-          className="pointer-events-none absolute inset-0 z-30 hidden items-center justify-center lg:flex"
+          data-hero-right-metrics
+          className="pointer-events-none absolute inset-y-0 right-0 z-30 hidden w-1/2 items-center justify-center px-8 lg:flex xl:px-14"
         >
-          <div className="relative h-[74vh] w-full max-w-5xl">
-            {/* 1. Center Radial Score / Adoption Ring overlaid on shrunken video */}
-            <div
-              data-overlay-card
-              className="pointer-events-auto absolute left-1/2 top-1/2 flex w-60 -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-3xl border border-white/25 bg-[#101D15]/55 px-5 py-6 text-center text-white shadow-2xl backdrop-blur-md"
-            >
-              <span className="text-[11px] font-medium uppercase tracking-wider text-white/80">
-                {HERO_OVERLAY_CARDS.centerScore.eyebrow}
-              </span>
-
-              <div className="relative my-3 flex h-32 w-32 items-center justify-center">
-                <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
-                  <circle
-                    cx="60"
-                    cy="60"
-                    r="50"
-                    fill="none"
-                    stroke="rgba(255,255,255,0.2)"
-                    strokeWidth="7"
-                  />
-                  <circle
-                    cx="60"
-                    cy="60"
-                    r="50"
-                    fill="none"
-                    stroke="#22C55E"
-                    strokeWidth="7"
-                    strokeDasharray="248 314"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="font-display text-2xl font-bold tracking-tight text-white">
-                    {HERO_OVERLAY_CARDS.centerScore.value}
-                  </span>
-                  <span className="text-[11px] font-medium text-white/80">
-                    {HERO_OVERLAY_CARDS.centerScore.unit}
-                  </span>
-                </div>
-              </div>
-
-              <span className="text-[11px] font-medium text-white/85">
-                {HERO_OVERLAY_CARDS.centerScore.sublabel}
-              </span>
-
-              {/* 4 Pillar Icon Badges */}
-              <div className="mt-4 flex items-center gap-2.5">
-                {[Factory, Droplets, Recycle, Leaf].map((IconComponent, idx) => (
-                  <span
-                    key={idx}
-                    className="flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[#4ADE80]"
-                    aria-hidden="true"
-                  >
-                    <IconComponent className="h-3.5 w-3.5" />
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* 2. Top-Left Footprint Bars Card (Verified greenco.in counts) */}
-            <div
-              data-overlay-card
-              className="pointer-events-auto absolute left-6 top-[10%] w-64 rounded-2xl border border-white/25 bg-[#4B5850]/85 p-4 text-white shadow-xl backdrop-blur-md xl:left-12"
-            >
-              <span className="mb-3 block text-[11px] font-semibold uppercase tracking-wider text-white/80">
-                National Footprint
-              </span>
-              <div className="space-y-2.5">
-                {HERO_OVERLAY_CARDS.footprintBars.map((item) => (
-                  <div key={item.label} className="flex items-center gap-2.5 text-xs">
-                    <span className="w-24 shrink-0 truncate text-[11px] text-white/85">
-                      {item.label}
-                    </span>
-                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/20">
-                      <div
-                        className={cn('h-full rounded-full', item.tone)}
-                        style={{ width: item.barWidth }}
-                      />
-                    </div>
-                    <span className="w-10 text-right font-semibold tabular-nums text-white">
-                      {item.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* 3. Bottom-Left Vision Gauge Card */}
-            <div
-              data-overlay-card
-              className="pointer-events-auto absolute bottom-[12%] left-10 w-44 rounded-2xl border border-white/25 bg-[#5D6B62]/85 p-3.5 text-center text-white shadow-lg backdrop-blur-md xl:left-16"
-            >
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/80">
-                {HERO_OVERLAY_CARDS.missionMini.label}
-              </span>
-              <div className="mx-auto my-2 flex h-10 w-24 items-end justify-center overflow-hidden">
-                <svg viewBox="0 0 100 55" className="h-full w-full">
-                  <path
-                    d="M 10 50 A 40 40 0 0 1 90 50"
-                    fill="none"
-                    stroke="rgba(255,255,255,0.22)"
-                    strokeWidth="8"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M 10 50 A 40 40 0 0 1 78 20"
-                    fill="none"
-                    stroke="#22C55E"
-                    strokeWidth="8"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
-              <span className="block text-xs font-semibold text-white">
-                {HERO_OVERLAY_CARDS.missionMini.value}
-              </span>
-            </div>
-
-            {/* 4. Top-Right Flagship Certifications Card */}
-            <div
-              data-overlay-card
-              className="pointer-events-auto absolute right-6 top-[12%] w-64 rounded-2xl border border-white/25 bg-[#4E5C53]/85 p-4 text-white shadow-xl backdrop-blur-md xl:right-12"
-            >
-              <div className="flex items-center gap-2">
-                <Award className="h-4 w-4 text-[#4ADE80]" aria-hidden="true" />
-                <span className="text-sm font-semibold">
-                  {HERO_OVERLAY_CARDS.certifications.title}
+          <div className="grid w-full max-w-xl grid-cols-2 gap-x-8 gap-y-8">
+            {HERO_SIX_METRICS.map((metric) => (
+              <div
+                key={metric.label}
+                data-hero-metric-item
+                className="pointer-events-auto text-left"
+              >
+                <span className="block font-display text-3xl font-bold tracking-tight text-forest xl:text-4xl">
+                  {metric.value}
+                </span>
+                <span className="mt-1.5 block text-sm font-semibold text-neutral-800 xl:text-base">
+                  {metric.label}
                 </span>
               </div>
-              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/20">
-                <div className="h-full w-full rounded-full bg-[#22C55E]" />
-              </div>
-              <p className="mt-2 text-[11px] font-medium text-white/85">
-                {HERO_OVERLAY_CARDS.certifications.status}
-              </p>
-              <ul className="mt-2 space-y-1 text-[11px] text-white/80">
-                {HERO_OVERLAY_CARDS.certifications.items.map((cert) => (
-                  <li key={cert} className="truncate">
-                    • {cert}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* 5. Middle-Right Institutional Seal Card */}
-            <div
-              data-overlay-card
-              className="pointer-events-auto absolute right-14 top-[48%] flex items-center gap-3 rounded-2xl border border-[#166534]/20 bg-white/95 px-4 py-3 text-forest shadow-xl backdrop-blur-md xl:right-24"
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[#22C55E] bg-[#DCFCE7] text-[10px] font-extrabold tracking-tight text-forest">
-                CII
-              </span>
-              <div>
-                <span className="inline-block rounded bg-[#22C55E] px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
-                  {HERO_OVERLAY_CARDS.benchmarkBadge.value}
-                </span>
-                <p className="mt-1 text-xs font-bold text-forest">GreenCo Rating</p>
-                <p className="text-[10px] text-foreground-secondary">Life-Cycle Standard</p>
-              </div>
-            </div>
-
-            {/* 6. Bottom-Right Financial & RE Savings Card */}
-            <div
-              data-overlay-card
-              className="pointer-events-auto absolute bottom-[12%] right-6 flex items-center gap-3 rounded-2xl border border-white/25 bg-[#526057]/85 px-4 py-3 text-white shadow-xl backdrop-blur-md xl:right-14"
-            >
-              <div>
-                <span className="block text-[11px] text-white/80">
-                  {HERO_OVERLAY_CARDS.savingsCallout.label}
-                </span>
-                <span className="font-display text-lg font-bold text-white">
-                  {HERO_OVERLAY_CARDS.savingsCallout.value}
-                </span>
-              </div>
-              <span className="inline-flex items-center gap-1 rounded-lg bg-[#DCFCE7] px-2.5 py-1 text-xs font-bold text-[#14532D]">
-                <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
-                {HERO_OVERLAY_CARDS.savingsCallout.highlight}
-              </span>
-            </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Responsive Metrics Strip & Mobile Card Summary Below Stage */}
-      <div className="border-t border-border bg-white py-10">
-        <Container size="wide">
-          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
-            {HERO_FOOTPRINT_METRICS.map((metric) => (
-              <HeroMetricTile key={metric.label} metric={metric} />
+      {/* Mobile & Tablet Responsive Showcase (< lg): 6 Animated Values Only */}
+      <div className="w-full px-4 py-8 sm:px-6 md:py-10 lg:hidden">
+        <div className="mx-auto max-w-2xl">
+          <div className="grid w-full grid-cols-2 gap-x-6 gap-y-7 text-center sm:grid-cols-3">
+            {HERO_SIX_METRICS.map((metric, idx) => (
+              <MobileAnimatedMetric key={metric.label} metric={metric} index={idx} />
             ))}
           </div>
-        </Container>
+        </div>
       </div>
     </section>
   );

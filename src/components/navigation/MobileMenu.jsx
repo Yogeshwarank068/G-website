@@ -1,20 +1,30 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronDown, ExternalLink } from 'lucide-react';
-import { Container } from '@/components/layout/Container';
-import { NavItem } from '@/components/navigation/NavItem';
+import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Mail, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { DRAWER_TRANSITION } from '@/constants/motion';
 import { EXTERNAL_PORTALS, PRIMARY_NAV_ITEMS } from '@/constants/navigation';
-import { ROUTES } from '@/constants/routes';
-import { cn } from '@/utils/cn';
 
 /**
- * Responsive mobile navigation drawer with smooth Motion transitions.
+ * 3-level drill-down mobile navigation drawer (Main Menu -> Pillar -> Section)
+ * with sharp square corners (no border-radius) and zero hover-reveal behavior.
  */
-export function MobileMenu({ isOpen, dark = false, onClose }) {
-  const [expandedLabel, setExpandedLabel] = useState(null);
+export function MobileMenu({ isOpen, onClose }) {
+  const [selectedPillarIdx, setSelectedPillarIdx] = useState(null);
+  const [selectedSectionIdx, setSelectedSectionIdx] = useState(null);
+
+  const handleClose = () => {
+    setSelectedPillarIdx(null);
+    setSelectedSectionIdx(null);
+    onClose();
+  };
+
+  const activePillar =
+    selectedPillarIdx !== null ? PRIMARY_NAV_ITEMS[selectedPillarIdx] : null;
+  const sections = activePillar?.sections ?? [];
+  const activeSection =
+    selectedSectionIdx !== null ? sections[selectedSectionIdx] : null;
 
   return (
     <AnimatePresence>
@@ -26,117 +36,189 @@ export function MobileMenu({ isOpen, dark = false, onClose }) {
           animate={DRAWER_TRANSITION.animate}
           exit={DRAWER_TRANSITION.exit}
           transition={DRAWER_TRANSITION.transition}
-          className={cn(
-            'border-t py-4 shadow-xl lg:hidden',
-            dark
-              ? 'border-white/15 bg-[#0F1B13]/95 text-white backdrop-blur-xl'
-              : 'border-border bg-background text-foreground'
-          )}
+          className="fixed inset-x-0 bottom-0 top-[74px] z-50 flex flex-col justify-between overflow-y-auto border-t border-border bg-white text-neutral-900 shadow-2xl lg:hidden"
         >
-          <Container className="flex flex-col gap-1">
-            {PRIMARY_NAV_ITEMS.map((item) => {
-              if (!item.children) {
-                return (
-                  <NavItem
-                    key={item.path}
-                    to={item.path}
-                    label={item.label}
-                    dark={dark}
-                    end={item.path === ROUTES.HOME}
-                    onClick={onClose}
-                    className="w-full justify-start rounded-lg"
-                  />
-                );
-              }
-
-              const isExpanded = expandedLabel === item.label;
-
-              return (
-                <div key={item.path} className="flex flex-col">
-                  <button
-                    type="button"
-                    aria-expanded={isExpanded}
-                    onClick={() => setExpandedLabel(isExpanded ? null : item.label)}
-                    className={cn(
-                      'flex w-full items-center justify-between rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
-                      dark
-                        ? 'text-white/85 hover:bg-white/10 hover:text-white'
-                        : 'text-foreground-secondary hover:bg-surface-mist hover:text-forest'
-                    )}
-                  >
-                    <span>{item.label}</span>
-                    <ChevronDown
-                      className={cn(
-                        'h-4 w-4 transition-transform duration-fast',
-                        isExpanded && 'rotate-180'
-                      )}
-                      aria-hidden="true"
-                    />
-                  </button>
-
-                  {isExpanded && (
-                    <div
-                      className={cn(
-                        'ml-3 flex flex-col gap-1 border-l py-1 pl-3',
-                        dark ? 'border-white/15' : 'border-border'
-                      )}
+          <div className="flex-1 px-6 py-6">
+            {/* Level 1: Top-Level Pillars & Contact Desk */}
+            {activePillar === null && (
+              <div className="flex flex-col divide-y divide-border/70">
+                {PRIMARY_NAV_ITEMS.map((item, idx) =>
+                  item.contacts || item.sections || item.children ? (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => {
+                        setSelectedPillarIdx(idx);
+                        setSelectedSectionIdx(null);
+                      }}
+                      className="flex w-full items-center justify-between py-4 text-left text-lg font-semibold text-neutral-900 transition-colors hover:text-forest"
                     >
-                      {item.children.map((child) =>
-                        child.external ? (
-                          <a
-                            key={child.label}
-                            href={child.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={onClose}
-                            className={cn(
-                              'flex items-center justify-between rounded-md px-3 py-1.5 text-sm',
-                              dark
-                                ? 'text-white/75 hover:bg-white/10 hover:text-white'
-                                : 'text-foreground-secondary hover:bg-surface-mist hover:text-forest'
-                            )}
-                          >
-                            <span>{child.label}</span>
-                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                          </a>
-                        ) : (
-                          <Link
-                            key={child.label}
-                            to={child.path}
-                            onClick={onClose}
-                            className={cn(
-                              'rounded-md px-3 py-1.5 text-sm',
-                              dark
-                                ? 'text-white/75 hover:bg-white/10 hover:text-white'
-                                : 'text-foreground-secondary hover:bg-surface-mist hover:text-forest'
-                            )}
-                          >
-                            {child.label}
-                          </Link>
-                        )
-                      )}
+                      <span>{item.label}</span>
+                      <ChevronRight className="h-5 w-5 text-neutral-500" aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <Link
+                      key={item.label}
+                      to={item.path}
+                      onClick={handleClose}
+                      className="flex w-full items-center justify-between py-4 text-left text-lg font-semibold text-neutral-900 transition-colors hover:text-forest"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight className="h-5 w-5 text-primary/70" aria-hidden="true" />
+                    </Link>
+                  )
+                )}
+              </div>
+            )}
+
+            {/* Level 2: Contact Desk Direct Details (Name, Email, Phone Only) */}
+            {activePillar !== null && activePillar.contacts && (
+              <div className="space-y-5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedPillarIdx(null)}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-forest"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  <span>Main menu</span>
+                </button>
+
+                <div className="border-b border-border pb-3">
+                  <p className="font-display text-2xl font-bold tracking-tight text-forest">
+                    {activePillar.label}
+                  </p>
+                </div>
+
+                <div className="flex flex-col divide-y divide-border/70">
+                  {activePillar.contacts.map((person) => (
+                    <div key={person.email} className="py-4">
+                      <p className="font-display text-base font-bold text-forest">{person.name}</p>
+                      <div className="mt-2 space-y-1.5 text-sm">
+                        <a
+                          href={`mailto:${person.email}`}
+                          onClick={handleClose}
+                          className="flex items-center gap-2 text-neutral-800 hover:text-forest"
+                        >
+                          <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                          <span>{person.email}</span>
+                        </a>
+                        <a
+                          href={`tel:${person.phone.replace(/[^+\d]/g, '')}`}
+                          onClick={handleClose}
+                          className="flex items-center gap-2 text-neutral-800 hover:text-forest"
+                        >
+                          <Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                          <span>{person.phone}</span>
+                        </a>
+                      </div>
                     </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Level 2: Pillar Sections */}
+            {activePillar !== null && !activePillar.contacts && activeSection === null && (
+              <div className="space-y-5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedPillarIdx(null)}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-forest"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  <span>Main menu</span>
+                </button>
+
+                <div className="border-b border-border pb-3">
+                  <p className="font-display text-2xl font-bold tracking-tight text-forest">
+                    {activePillar.label}
+                  </p>
+                  {activePillar.path && (
+                    <Link
+                      to={activePillar.path}
+                      onClick={handleClose}
+                      className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-forest"
+                    >
+                      <span>Explore {activePillar.label} overview</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
                   )}
                 </div>
-              );
-            })}
 
-            <div className={cn('mt-3 border-t pt-3', dark ? 'border-white/15' : 'border-border')}>
-              <Button
-                asChild
-                variant={dark ? 'outline' : 'default'}
-                className={cn(
-                  'w-full rounded-full',
-                  dark && 'border-white/25 bg-white/10 text-white hover:bg-white/20'
-                )}
-              >
-                <a href={EXTERNAL_PORTALS.PORTAL_LOGIN} target="_blank" rel="noopener noreferrer">
-                  Portal Login
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </Button>
-            </div>
-          </Container>
+                <div className="flex flex-col divide-y divide-border/70">
+                  {sections.map((section, idx) => (
+                    <button
+                      key={section.title || idx}
+                      type="button"
+                      onClick={() => setSelectedSectionIdx(idx)}
+                      className="flex w-full items-center justify-between py-3.5 text-left text-base font-medium text-neutral-900 transition-colors hover:text-forest"
+                    >
+                      <span>{section.title}</span>
+                      <ChevronRight className="h-4 w-4 text-neutral-500" aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Level 3: Section Links */}
+            {activePillar !== null && activeSection !== null && (
+              <div className="space-y-5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedSectionIdx(null)}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-forest"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  <span>{activePillar.label}</span>
+                </button>
+
+                <div className="border-b border-border pb-3">
+                  <p className="font-display text-2xl font-bold tracking-tight text-forest">
+                    {activeSection.title}
+                  </p>
+                </div>
+
+                <div className="flex flex-col divide-y divide-border/50">
+                  {activeSection.items.map((child) =>
+                    child.external ? (
+                      <a
+                        key={child.label}
+                        href={child.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={handleClose}
+                        className="flex items-center justify-between py-3.5 text-[15px] font-medium text-neutral-900 transition-colors hover:text-forest"
+                      >
+                        <span>{child.label}</span>
+                        <ExternalLink className="h-4 w-4 text-neutral-500" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <Link
+                        key={child.label}
+                        to={child.path}
+                        onClick={handleClose}
+                        className="flex items-center justify-between py-3.5 text-[15px] font-medium text-neutral-900 transition-colors hover:text-forest"
+                      >
+                        <span>{child.label}</span>
+                        <ArrowRight className="h-4 w-4 text-primary/70" aria-hidden="true" />
+                      </Link>
+                    )
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Pinned Bottom CTA (pill border-radius matching Apply button) */}
+          <div className="border-t border-border bg-surface-mist/60 px-6 py-4">
+            <Button asChild className="w-full rounded-full font-semibold">
+              <a href={EXTERNAL_PORTALS.PORTAL_LOGIN} target="_blank" rel="noopener noreferrer">
+                Apply for GreenCo Rating
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </Button>
+          </div>
         </motion.nav>
       )}
     </AnimatePresence>

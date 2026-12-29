@@ -198,7 +198,7 @@ export const ABOUT_GREENCO_DATA = {
  */
 export const RATING_FRAMEWORK_DATA = {
   eyebrow: 'Rating Framework',
-  title: '1,000-Point Holistic Performance Evaluation.',
+  title: 'Holistic Performance Evaluation.',
   description:
     'Applicable to both manufacturing plants and service facilities (minimum 3 years in operation, 2 years for new units), valid for 3 years from award and completed within a 6-month cycle.',
   levels: [
@@ -418,19 +418,19 @@ export const CERTIFICATIONS_AND_SERVICES_DATA = {
       tier: 'Zero Waste',
       title: 'CII GreenCo Zero Waste to Landfill Certification',
       description:
-        'Independent verification recognizing industrial sites achieving near-total waste diversion from landfill through circular recovery and reuse.',
+        'Independent verification recognizing industrial sites achieving near-total waste diversion from landfill through circular recovery, co-processing, material segregation, and closed-loop reuse across manufacturing operations.',
     },
     {
       tier: 'Water Stewardship',
       title: 'CII GreenCo Water Neutrality Certification',
       description:
-        'Validates watershed stewardship, closed-loop recycling, and balanced water positive operations across industrial campuses.',
+        'Validates watershed stewardship, rainwater harvesting, closed-loop effluent recycling, and balanced water-positive operations that measurably reduce freshwater dependency across industrial campuses.',
     },
     {
       tier: 'Decarbonization',
       title: 'CII GreenCo Net Zero Operational Carbon Certification',
       description:
-        'Recognizes verified deep decarbonization pathways across Scope 1 and Scope 2 operational emissions and clean power transition.',
+        'Recognizes verified deep decarbonization pathways across Scope 1 and Scope 2 operational emissions through energy efficiency, renewable power transition, and high-integrity carbon mitigation.',
     },
   ],
   servicesEyebrow: 'Advisory & Technical Services',

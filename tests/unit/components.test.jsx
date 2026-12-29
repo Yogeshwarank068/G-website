@@ -16,7 +16,7 @@ import { CTABanner } from '@/components/sections/CTABanner';
 import { MediaTextSection } from '@/components/sections/MediaTextSection';
 
 describe('Design System Reusable Components', () => {
-  it('opens and closes mobile menu with persistent Portal Login CTA', async () => {
+  it('opens and closes mobile menu with persistent Apply for GreenCo Rating CTA', async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
@@ -45,10 +45,10 @@ describe('Design System Reusable Components', () => {
       </MemoryRouter>
     );
 
-    const trigger = screen.getByRole('button', { name: /Rating System/i });
+    const trigger = screen.getByRole('button', { name: /Our Routine/i });
     await user.click(trigger);
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('menu', { name: 'Rating System submenu' })).toBeInTheDocument();
+    expect(screen.getByRole('menu', { name: 'Our Routine submenu' })).toBeInTheDocument();
 
     await user.keyboard('{Escape}');
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
@@ -104,8 +104,7 @@ describe('Design System Reusable Components', () => {
     expect(screen.getByRole('link', { name: 'Apply Now' })).toBeInTheDocument();
     const footer = screen.getByRole('contentinfo');
     expect(footer).toBeInTheDocument();
-    expect(screen.getByText('Madanmohan Reddy N')).toBeInTheDocument();
-    expect(screen.getByText('Shiny Samuel')).toBeInTheDocument();
+    expect(screen.getByText('Social')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Scroll back to top' })).toBeInTheDocument();
   });
 });

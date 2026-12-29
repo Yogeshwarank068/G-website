@@ -15,7 +15,7 @@ export function Container({ as = 'div', size = 'default', className, children, .
 
   return (
     <Component
-      className={cn('mx-auto w-full px-4 md:px-6 lg:px-8', sizeClass, className)}
+      className={cn('mx-auto w-full px-3 sm:px-5 lg:px-8', sizeClass, className)}
       {...props}
     >
       {children}

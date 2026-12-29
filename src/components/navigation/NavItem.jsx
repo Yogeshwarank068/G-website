@@ -12,7 +12,7 @@ export function NavItem({ to, label, end = false, dark = false, onClick, classNa
       onClick={onClick}
       className={({ isActive }) =>
         cn(
-          'inline-flex items-center rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors duration-fast ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+          'inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-[15px] font-medium transition-colors duration-fast ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
           dark
             ? isActive
               ? 'bg-white/15 text-white'

@@ -14,12 +14,17 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    width: 100%;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-background text-foreground;
     margin: 0;
+    width: 100%;
     min-height: 100vh;
+    overflow-x: clip;
+    font-size: var(--text-base);
     line-height: var(--leading-base);
   }
 

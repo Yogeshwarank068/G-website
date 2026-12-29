@@ -86,7 +86,7 @@ describe('Application Routing & Homepage Hero Experience', () => {
     renderWithRoute('/');
     await screen.findByRole('heading', { level: 1 });
 
-    const aboutTrigger = screen.getByRole('button', { name: /About/i });
+    const aboutTrigger = screen.getByRole('button', { name: /Our Roots/i });
     await user.click(aboutTrigger);
     const aboutMenuLink = screen.getByRole('menuitem', { name: 'About CII & GreenCo' });
     await user.click(aboutMenuLink);

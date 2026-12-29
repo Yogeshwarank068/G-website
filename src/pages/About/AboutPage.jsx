@@ -270,7 +270,7 @@ export default function AboutPage() {
           <CTABanner
             variant="forest"
             eyebrow="GreenCo Assessment Portal"
-            title="Explore the 1,000-Point GreenCo Rating System"
+            title="Explore the GreenCo Rating System"
             description="Review parameter breakdowns, certification timelines, and State Pollution Control Board incentives."
             primaryAction={{ label: 'View Rating System', to: ROUTES.RATING }}
             secondaryAction={{

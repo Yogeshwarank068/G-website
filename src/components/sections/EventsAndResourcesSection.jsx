@@ -1,14 +1,12 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, BookOpen, Calendar, ExternalLink } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowRight, ArrowUpRight, BookOpen, ExternalLink } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/animations/Reveal';
-import { CTABanner } from '@/components/sections/CTABanner';
 import { SectionHeading } from '@/components/sections/SectionHeading';
 import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
-import { EXTERNAL_PORTALS } from '@/constants/navigation';
-import { MOTION_DURATION, MOTION_EASE } from '@/constants/motion';
 import { ROUTES } from '@/constants/routes';
 import { HERO_DATA, HOME_RESOURCES_LINKS } from '@/data/home';
 import { cn } from '@/utils/cn';
@@ -46,6 +44,29 @@ const CHRONOLOGICAL_CALENDAR = [
  * + Closing Forest Portal CTA Banner.
  */
 export function EventsAndResourcesSection() {
+  const [eventDeck, setEventDeck] = useState(() => CHRONOLOGICAL_CALENDAR);
+  const [isEventDeckPaused, setIsEventDeckPaused] = useState(false);
+
+  const [resourceDeck, setResourceDeck] = useState(() =>
+    HOME_RESOURCES_LINKS.map((item, idx) => ({ ...item, deckIdx: idx }))
+  );
+
+  const cycleEventFrontToBack = () => {
+    setEventDeck((prev) => [...prev.slice(1), prev[0]]);
+  };
+
+  useEffect(() => {
+    if (isEventDeckPaused) return undefined;
+    const timer = window.setInterval(() => {
+      setEventDeck((prev) => [...prev.slice(1), prev[0]]);
+    }, 3600);
+    return () => window.clearInterval(timer);
+  }, [isEventDeckPaused]);
+
+  const cycleFrontCardToBack = () => {
+    setResourceDeck((prev) => [...prev.slice(1), prev[0]]);
+  };
+
   return (
     <Section
       id="events-resources"
@@ -53,184 +74,168 @@ export function EventsAndResourcesSection() {
       spacing="lg"
       className="relative overflow-hidden"
     >
-      <Container size="wide" className="space-y-20">
-        {/* Part 1: Chronological Editorial Calendar Triptych */}
+      <Container size="wide" className="space-y-8 md:space-y-12">
+        {/* Part 1: One-by-One Cycling Event Cards Deck */}
         <div>
-          <div className="flex flex-col justify-between gap-6 border-b border-border pb-8 lg:flex-row lg:items-end">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Events & Forums"
-                title="2026 National Calendar."
-                description="Flagship summits, leagues, and environmental award platforms convened chronologically across India."
-              />
-            </Reveal>
+          <Reveal>
+            <SectionHeading
+              eyebrow="Events & Forums"
+              title="2026 National Calendar."
+              description="Flagship summits, leagues, and environmental award platforms convened chronologically across India."
+            />
+          </Reveal>
 
-            <Reveal delay={0.08} className="flex items-center gap-4">
-              <div className="hidden items-center gap-2 rounded-full border border-border bg-surface-natural px-4 py-2 text-xs font-semibold text-foreground-secondary sm:inline-flex">
-                <Calendar className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                <span>APR → JUN → OCT 2026</span>
-              </div>
-              <Link
-                to={ROUTES.EVENTS}
-                className="inline-flex items-center gap-1.5 rounded-full border border-forest/20 bg-white px-5 py-2 text-xs font-semibold text-forest transition-colors hover:border-forest hover:bg-forest hover:text-white"
-              >
-                <span>All Events</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </Reveal>
-          </div>
+          {/* Interactive Stacked Deck: Cycles One by One from First to Last */}
+          <div
+            className="mx-auto mt-10 max-w-2xl"
+            onMouseEnter={() => setIsEventDeckPaused(true)}
+            onMouseLeave={() => setIsEventDeckPaused(false)}
+            onFocusCapture={() => setIsEventDeckPaused(true)}
+            onBlurCapture={() => setIsEventDeckPaused(false)}
+          >
+            <div className="relative h-[340px] w-full sm:h-[320px]">
+              <AnimatePresence initial={false}>
+                {eventDeck.map((eventItem, stackPos) => {
+                  const isFront = stackPos === 0;
 
-          {/* Horizontal Chronological Timeline Track (Desktop visual guide) */}
-          <div className="relative mt-10 hidden lg:block" aria-hidden="true">
-            <div className="h-px w-full bg-border" />
-            <div className="grid grid-cols-3 gap-6">
-              {CHRONOLOGICAL_CALENDAR.map((eventItem) => (
-                <div key={eventItem.id} className="relative flex justify-start pl-8">
-                  <span
-                    className={cn(
-                      '-mt-1.5 h-3 w-3 rounded-full border-2 border-white ring-1',
-                      eventItem.isFlagship
-                        ? 'bg-[#B6924E] ring-[#B6924E]'
-                        : 'bg-forest ring-forest/30'
-                    )}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* 3-Column Triptych Calendar Leaf Cards */}
-          <div className="mt-6 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
-            {CHRONOLOGICAL_CALENDAR.map((eventItem, idx) => {
-              const cardContent = (
-                <motion.article
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: MOTION_DURATION.base,
-                    delay: idx * 0.08,
-                    ease: MOTION_EASE.standard,
-                  }}
-                  className={cn(
-                    'group relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border p-7 transition-all duration-500 hover:-translate-y-1.5',
-                    eventItem.isFlagship
-                      ? 'border-[#143A24] bg-[#143A24] text-white shadow-[0_28px_60px_-24px_rgba(20,58,36,0.55)]'
-                      : 'border-border bg-surface-natural text-foreground hover:border-primary/40 hover:bg-white hover:shadow-[0_20px_50px_-24px_rgba(20,83,45,0.2)]'
-                  )}
-                >
-                  {/* Top Editorial Typographic Date Stamp */}
-                  <div>
-                    <div
+                  return (
+                    <motion.article
+                      key={eventItem.id}
+                      style={{ zIndex: eventDeck.length - stackPos }}
+                      initial={{ scale: 0.92, y: 28, opacity: 0 }}
+                      animate={{
+                        scale: 1 - stackPos * 0.04,
+                        y: stackPos * 16,
+                        opacity: 1 - stackPos * 0.14,
+                      }}
+                      exit={{ x: -140, opacity: 0, scale: 0.92 }}
+                      transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+                      onClick={isFront ? cycleEventFrontToBack : undefined}
+                      role={isFront ? 'button' : undefined}
+                      tabIndex={isFront ? 0 : undefined}
+                      onKeyDown={
+                        isFront
+                          ? (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              cycleEventFrontToBack();
+                            }
+                          }
+                          : undefined
+                      }
+                      aria-label={isFront ? `${eventItem.title} — click for next event` : undefined}
                       className={cn(
-                        'flex items-baseline justify-between border-b pb-5',
-                        eventItem.isFlagship ? 'border-white/15' : 'border-border'
+                        'group absolute inset-x-0 top-0 flex h-[296px] flex-col justify-between overflow-hidden rounded-[1.75rem] border p-7 select-none transition-shadow duration-300 sm:h-[280px]',
+                        isFront ? 'cursor-pointer' : 'pointer-events-none',
+                        eventItem.isFlagship
+                          ? 'border-[#143A24] bg-[#143A24] text-white shadow-[0_28px_60px_-24px_rgba(20,58,36,0.55)]'
+                          : 'border-border bg-white text-foreground shadow-[0_20px_50px_-24px_rgba(20,83,45,0.18)]'
                       )}
                     >
                       <div>
-                        <span
+                        <div
                           className={cn(
-                            'block font-mono text-[11px] font-bold tracking-[0.18em]',
-                            eventItem.isFlagship ? 'text-[#D3B67A]' : 'text-primary'
+                            'flex items-baseline justify-between border-b pb-4',
+                            eventItem.isFlagship ? 'border-white/15' : 'border-border'
                           )}
                         >
-                          {eventItem.monthCode}
-                        </span>
-                        <span
-                          className={cn(
-                            'mt-1 block font-display text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl',
-                            eventItem.isFlagship ? 'text-white' : 'text-forest'
-                          )}
-                        >
-                          {eventItem.dayNumber}
-                        </span>
+                          <div className="flex items-baseline gap-3">
+                            <span
+                              className={cn(
+                                'font-mono text-[11px] font-bold tracking-[0.18em]',
+                                eventItem.isFlagship ? 'text-[#D3B67A]' : 'text-primary'
+                              )}
+                            >
+                              {eventItem.monthCode}
+                            </span>
+                            <span
+                              className={cn(
+                                'font-display text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl',
+                                eventItem.isFlagship ? 'text-white' : 'text-forest'
+                              )}
+                            >
+                              {eventItem.dayNumber}
+                            </span>
+                          </div>
+
+                          <span
+                            className={cn(
+                              'rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider',
+                              eventItem.isFlagship
+                                ? 'border border-[#D3B67A]/40 bg-[#D3B67A]/15 text-[#F4E8C9]'
+                                : 'border border-border bg-surface-natural text-foreground-secondary'
+                            )}
+                          >
+                            {eventItem.tag}
+                          </span>
+                        </div>
+
+                        <div className="mt-5 space-y-2">
+                          <h3
+                            className={cn(
+                              'font-display text-xl font-bold leading-snug',
+                              eventItem.isFlagship ? 'text-white' : 'text-forest'
+                            )}
+                          >
+                            {eventItem.title}
+                          </h3>
+                          <p
+                            className={cn(
+                              'line-clamp-2 text-sm leading-relaxed',
+                              eventItem.isFlagship ? 'text-white/80' : 'text-foreground-secondary'
+                            )}
+                          >
+                            {eventItem.subtitle}
+                          </p>
+                        </div>
                       </div>
 
-                      <span
-                        className={cn(
-                          'rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider',
-                          eventItem.isFlagship
-                            ? 'border border-[#D3B67A]/40 bg-[#D3B67A]/15 text-[#F4E8C9]'
-                            : 'border border-border bg-white text-foreground-secondary'
-                        )}
-                      >
-                        {eventItem.tag}
-                      </span>
-                    </div>
+                      <div className="flex items-center justify-between pt-3 text-xs font-semibold">
+                        <span
+                          className={
+                            eventItem.isFlagship ? 'text-[#F4E8C9]' : 'text-foreground-secondary'
+                          }
+                        >
+                          {eventItem.date}
+                        </span>
 
-                    {/* Event Title & Venue Narrative */}
-                    <div className="mt-6 space-y-2.5">
-                      <h3
-                        className={cn(
-                          'font-display text-xl font-bold leading-snug',
-                          eventItem.isFlagship
-                            ? 'text-white'
-                            : 'text-forest group-hover:text-primary'
-                        )}
-                      >
-                        {eventItem.title}
-                      </h3>
-                      <p
-                        className={cn(
-                          'text-sm leading-relaxed',
-                          eventItem.isFlagship ? 'text-white/80' : 'text-foreground-secondary'
-                        )}
-                      >
-                        {eventItem.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Bottom Interactive Footer Action + Expanding Accent Line */}
-                  <div className="mt-8 pt-4">
-                    <div
-                      className={cn(
-                        'flex items-center justify-between text-xs font-semibold',
-                        eventItem.isFlagship ? 'text-[#F4E8C9]' : 'text-forest'
-                      )}
-                    >
-                      <span>{eventItem.date}</span>
-                      <span className="inline-flex items-center gap-1.5 transition-transform duration-300 group-hover:translate-x-1">
-                        <span>{eventItem.external ? 'Visit Microsite' : 'Event Details'}</span>
                         {eventItem.external ? (
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          <a
+                            href={eventItem.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className={cn(
+                              'inline-flex items-center gap-1.5 underline underline-offset-4',
+                              eventItem.isFlagship
+                                ? 'text-[#F4E8C9] hover:text-white'
+                                : 'text-forest hover:text-primary'
+                            )}
+                          >
+                            <span>Visit Microsite</span>
+                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </a>
                         ) : (
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          <Link
+                            to={eventItem.href}
+                            onClick={(e) => e.stopPropagation()}
+                            className={cn(
+                              'inline-flex items-center gap-1.5 underline underline-offset-4',
+                              eventItem.isFlagship
+                                ? 'text-[#F4E8C9] hover:text-white'
+                                : 'text-forest hover:text-primary'
+                            )}
+                          >
+                            <span>Event Details</span>
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          </Link>
                         )}
-                      </span>
-                    </div>
-
-                    <div
-                      className={cn(
-                        'mt-4 h-0.5 w-full origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100',
-                        eventItem.isFlagship ? 'bg-[#D3B67A]' : 'bg-forest'
-                      )}
-                      aria-hidden="true"
-                    />
-                  </div>
-                </motion.article>
-              );
-
-              return eventItem.external ? (
-                <a
-                  key={eventItem.id}
-                  href={eventItem.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {cardContent}
-                </a>
-              ) : (
-                <Link
-                  key={eventItem.id}
-                  to={eventItem.href}
-                  className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {cardContent}
-                </Link>
-              );
-            })}
+                      </div>
+                    </motion.article>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
           </div>
         </div>
 
@@ -251,7 +256,93 @@ export function EventsAndResourcesSection() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {/* Mobile (< md): Interactive Stacked Card Deck (Click to send card to back) */}
+            <div className="relative mt-4 h-[274px] w-full md:hidden">
+              <AnimatePresence initial={false}>
+                {resourceDeck.slice(0, 4).map((resource, stackPos) => {
+                  const isFront = stackPos === 0;
+                  return (
+                    <motion.div
+                      key={resource.label}
+                      style={{ zIndex: resourceDeck.length - stackPos }}
+                      initial={{ scale: 0.92, y: 24, opacity: 0 }}
+                      animate={{
+                        scale: 1 - stackPos * 0.035,
+                        y: stackPos * 14,
+                        opacity: stackPos < 3 ? 1 - stackPos * 0.12 : 0,
+                      }}
+                      exit={{ x: -120, opacity: 0, scale: 0.92 }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                      onClick={isFront ? cycleFrontCardToBack : undefined}
+                      role={isFront ? 'button' : undefined}
+                      tabIndex={isFront ? 0 : undefined}
+                      onKeyDown={
+                        isFront
+                          ? (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              cycleFrontCardToBack();
+                            }
+                          }
+                          : undefined
+                      }
+                      aria-label={isFront ? `${resource.label} — tap to view next card` : undefined}
+                      className={cn(
+                        'absolute inset-x-0 top-0 flex h-[248px] flex-col justify-between rounded-2xl border bg-white p-6 shadow-md select-none',
+                        isFront
+                          ? 'cursor-pointer border-forest/35'
+                          : 'pointer-events-none border-border'
+                      )}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-mist text-forest">
+                            <BookOpen className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          <span className="font-display text-sm font-bold tabular-nums text-primary/80">
+                            0{resource.deckIdx + 1}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-5 font-display text-lg font-bold leading-snug text-forest">
+                          {resource.label}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-foreground-secondary">
+                          {resource.description}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-3">
+                        {resource.external ? (
+                          <a
+                            href={resource.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4"
+                          >
+                            <span>Open Portal</span>
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <Link
+                            to={resource.to}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4"
+                          >
+                            <span>Access Guide</span>
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </Link>
+                        )}
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
+
+            {/* Desktop (md+): 5-Column Horizontal Knowledge Hub Strip */}
+            <div className="hidden grid-cols-1 gap-3 md:grid md:grid-cols-2 lg:grid-cols-5">
               {HOME_RESOURCES_LINKS.map((resource, idx) => {
                 const tileBody = (
                   <div className="group wave-hover-card relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface-natural p-5 transition-all duration-300 hover:-translate-y-1 hover:border-forest/40 hover:bg-white hover:shadow-md">
@@ -308,23 +399,6 @@ export function EventsAndResourcesSection() {
           </div>
         </Reveal>
 
-        {/* Part 3: Final Forest Green Promotional CTA Banner */}
-        <Reveal>
-          <CTABanner
-            variant="forest"
-            eyebrow="Start Your Certification Journey"
-            title="Ready to benchmark your facility's environmental performance?"
-            description="Register your plant or service campus via the CII-GreenCo Assessment Portal or review the step-by-step rating methodology."
-            primaryAction={{
-              label: 'Apply for GreenCo Rating',
-              href: EXTERNAL_PORTALS.PORTAL_LOGIN,
-            }}
-            secondaryAction={{
-              label: 'Explore Certification Process',
-              to: `${ROUTES.RATING}#process`,
-            }}
-          />
-        </Reveal>
       </Container>
     </Section>
   );

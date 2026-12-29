@@ -49,10 +49,10 @@ export function RootLayout() {
   }, [pathname, hash, scrollTo]);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen w-full flex-col overflow-x-clip">
       <ScrollProgressBar />
       <Header />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="w-full flex-1 overflow-x-clip">
         <ErrorBoundary>
           <Outlet />
         </ErrorBoundary>

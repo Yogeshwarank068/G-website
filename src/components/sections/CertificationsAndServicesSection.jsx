@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, Droplets, Leaf, Recycle } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/animations/Reveal';
-import { StaggerGroup, StaggerItem } from '@/components/animations/StaggerGroup';
 import { SectionHeading } from '@/components/sections/SectionHeading';
 import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { ROUTES } from '@/constants/routes';
@@ -19,12 +19,12 @@ const CERT_ICONS = [Recycle, Droplets, Leaf];
  */
 export function CertificationsAndServicesSection() {
   return (
-    <Section id="certifications-services" surface="white" spacing="lg">
-      <Container size="wide" className="space-y-24">
+    <Section id="certifications-services" surface="mist" spacing="lg">
+      <Container size="wide" className="space-y-8 md:space-y-12">
         {/* Part 1: Redesigned Asymmetric Specialized Recognition + Half-Wave Hover Cards */}
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 items-start gap-6 md:gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Sticky Editorial Anchor Column */}
-          <div className="space-y-7 lg:sticky lg:top-28 lg:col-span-4">
+          <div className="space-y-6 lg:sticky lg:top-28 lg:col-span-4">
             <Reveal>
               <SectionHeading
                 eyebrow={CERTIFICATIONS_AND_SERVICES_DATA.certificationsEyebrow}
@@ -34,19 +34,14 @@ export function CertificationsAndServicesSection() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="space-y-4 border-t border-border pt-6">
-                <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-                  Hover cards to inspect pathway focus
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <Link
-                    to={ROUTES.RATING}
-                    className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-xs font-semibold text-white transition-all duration-fast hover:-translate-y-0.5 hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <span>Explore Rating Criteria</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  to={ROUTES.RATING}
+                  className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-xs font-semibold text-white transition-all duration-fast hover:-translate-y-0.5 hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span>Explore Rating Criteria</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </div>
             </Reveal>
           </div>
@@ -55,7 +50,6 @@ export function CertificationsAndServicesSection() {
           <div className="space-y-5 lg:col-span-8">
             {CERTIFICATIONS_AND_SERVICES_DATA.certifications.map((cert, idx) => {
               const Icon = CERT_ICONS[idx] || Leaf;
-              const code = String(idx + 1).padStart(2, '0');
 
               return (
                 <Reveal key={cert.title} delay={idx * 0.06}>
@@ -98,15 +92,7 @@ export function CertificationsAndServicesSection() {
                             <Icon className="h-5 w-5" aria-hidden="true" />
                           </span>
                           <div>
-                            <div className="flex items-center gap-2.5">
-                              <span className="font-mono text-[11px] font-bold text-primary">
-                                {code}
-                              </span>
-                              <span className="rounded-full bg-[#E8F5EC] px-2.5 py-0.5 text-[11px] font-semibold text-forest">
-                                {cert.tier}
-                              </span>
-                            </div>
-                            <h3 className="mt-1.5 font-display text-lg font-bold tracking-tight text-forest sm:text-xl">
+                            <h3 className="font-display text-lg font-bold tracking-tight text-forest sm:text-xl">
                               {cert.title}
                             </h3>
                           </div>
@@ -136,7 +122,7 @@ export function CertificationsAndServicesSection() {
         </div>
 
         {/* Part 2: 6 Advisory & Technical Services */}
-        <div className="rounded-3xl border border-border bg-surface-natural p-6 sm:p-10 lg:p-12">
+        <div className="rounded-3xl border border-primary/20 bg-white p-5 sm:p-8 lg:p-12">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <Reveal>
               <SectionHeading
@@ -157,42 +143,67 @@ export function CertificationsAndServicesSection() {
             </Reveal>
           </div>
 
-          <StaggerGroup className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {CERTIFICATIONS_AND_SERVICES_DATA.services.map((service) => (
-              <StaggerItem key={service.code}>
-                <Link
-                  to={`${ROUTES.CONTACT}?service=${encodeURIComponent(service.title)}`}
-                  className="group wave-hover-card relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-6 transition-all duration-fast hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          {/* Infinite Horizontal Marquee (Right to Left) across all viewports */}
+          <div
+            className="relative mt-8 overflow-hidden md:mt-10"
+            aria-label="Advisory & Technical Services"
+          >
+            <motion.div
+              className="flex w-max py-2"
+              animate={{ x: ['0%', '-50%'] }}
+              transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
+            >
+              {[0, 1].map((copyIdx) => (
+                <div
+                  key={copyIdx}
+                  aria-hidden={copyIdx > 0 || undefined}
+                  className="flex shrink-0 gap-5 pr-5"
                 >
-                  <WaveHoverLayer />
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold tracking-widest text-primary">
-                        {service.code}
+                  {CERTIFICATIONS_AND_SERVICES_DATA.services.map((service) => (
+                    <Link
+                      key={`${copyIdx}-${service.code}`}
+                      to={`${ROUTES.CONTACT}?service=${encodeURIComponent(service.title)}`}
+                      tabIndex={copyIdx > 0 ? -1 : undefined}
+                      className="group wave-hover-card relative flex w-[285px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-6 transition-all duration-fast hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-[340px]"
+                    >
+                      <WaveHoverLayer />
+                      <div>
+                        <div className="flex items-start justify-between gap-3">
+                          <h3 className="font-display text-lg font-bold leading-snug text-forest transition-colors group-hover:text-primary">
+                            {service.title}
+                          </h3>
+                          <ArrowUpRight
+                            className="mt-1 h-4 w-4 shrink-0 text-foreground-muted transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-forest"
+                            aria-hidden="true"
+                          />
+                        </div>
+                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-foreground-secondary">
+                          {service.summary}
+                        </p>
+                      </div>
+                      <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                        <span>Request Advisory</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform duration-fast group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
                       </span>
-                      <ArrowUpRight
-                        className="h-4 w-4 text-foreground-muted transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-forest"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <h3 className="mt-2 font-display text-lg font-bold text-forest transition-colors group-hover:text-primary">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">
-                      {service.summary}
-                    </p>
-                  </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary">
-                    <span>Request Advisory</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-fast group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </motion.div>
+
+            {/* Edge Fade Masks */}
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white to-transparent sm:w-16"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white to-transparent sm:w-16"
+              aria-hidden="true"
+            />
+          </div>
         </div>
       </Container>
     </Section>
