@@ -37,21 +37,70 @@ describe('Design System Reusable Components', () => {
     );
   });
 
-  it('closes desktop dropdown on Escape key', async () => {
+  it('renders 6 click-only desktop dropdowns plus Apply CTA, opens one at a time, and closes on Escape, outside click, or link click', async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
-        <Header />
+        <div>
+          <Header />
+          <div data-testid="outside-target">Outside</div>
+        </div>
       </MemoryRouter>
     );
 
-    const trigger = screen.getByRole('button', { name: /Our Routine/i });
-    await user.click(trigger);
-    expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('menu', { name: 'Our Routine submenu' })).toBeInTheDocument();
+    const expectedMenus = [
+      'About Us',
+      'GreenCo Rating',
+      'Solutions & Services',
+      'Impact & Initiatives',
+      'Knowledge Centre',
+      'Events & Engagement',
+    ];
 
+    for (const label of expectedMenus) {
+      expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
+    }
+    expect(screen.queryByRole('button', { name: 'Get Involved' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Apply for GreenCo Rating/i })).toHaveAttribute(
+      'href',
+      'https://green-co.cubegtp.com'
+    );
+
+    const aboutTrigger = screen.getByRole('button', { name: 'About Us' });
+    const ratingTrigger = screen.getByRole('button', { name: 'GreenCo Rating' });
+
+    // Hover must NOT open the dropdown
+    await user.hover(aboutTrigger);
+    expect(aboutTrigger).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('menu', { name: 'About Us submenu' })).not.toBeInTheDocument();
+
+    // Click opens the dropdown
+    await user.click(aboutTrigger);
+    expect(aboutTrigger).toHaveAttribute('aria-expanded', 'true');
+    const aboutMenu = screen.getByRole('menu', { name: 'About Us submenu' });
+    expect(aboutMenu).toBeInTheDocument();
+    expect(aboutMenu.querySelectorAll('a[role="menuitem"] svg').length).toBe(4);
+
+    // Clicking another menu closes the first (only one open at a time)
+    await user.click(ratingTrigger);
+    expect(aboutTrigger).toHaveAttribute('aria-expanded', 'false');
+    expect(ratingTrigger).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('menu', { name: 'GreenCo Rating submenu' })).toBeInTheDocument();
+
+    // Escape closes the open dropdown
     await user.keyboard('{Escape}');
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(ratingTrigger).toHaveAttribute('aria-expanded', 'false');
+
+    // Outside click closes the open dropdown
+    await user.click(ratingTrigger);
+    expect(ratingTrigger).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByTestId('outside-target'));
+    expect(ratingTrigger).toHaveAttribute('aria-expanded', 'false');
+
+    // Choosing a link closes the open dropdown
+    await user.click(aboutTrigger);
+    await user.click(screen.getByRole('menuitem', { name: 'Council overview & purpose' }));
+    expect(aboutTrigger).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('renders UI primitives, layout sections, and content cards accurately', () => {

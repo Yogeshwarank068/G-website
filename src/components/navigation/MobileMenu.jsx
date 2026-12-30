@@ -22,7 +22,7 @@ export function MobileMenu({ isOpen, onClose }) {
 
   const activePillar =
     selectedPillarIdx !== null ? PRIMARY_NAV_ITEMS[selectedPillarIdx] : null;
-  const sections = activePillar?.sections ?? [];
+  const sections = activePillar?.sections ?? (activePillar?.items ? [{ title: activePillar.label, items: activePillar.items }] : []);
   const activeSection =
     selectedSectionIdx !== null ? sections[selectedSectionIdx] : null;
 
@@ -36,14 +36,14 @@ export function MobileMenu({ isOpen, onClose }) {
           animate={DRAWER_TRANSITION.animate}
           exit={DRAWER_TRANSITION.exit}
           transition={DRAWER_TRANSITION.transition}
-          className="fixed inset-x-0 bottom-0 top-[74px] z-50 flex flex-col justify-between overflow-y-auto border-t border-border bg-white text-neutral-900 shadow-2xl lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[74px] z-50 flex flex-col justify-between overflow-y-auto border-t border-border bg-white text-neutral-900 shadow-2xl min-[1180px]:hidden"
         >
           <div className="flex-1 px-6 py-6">
             {/* Level 1: Top-Level Pillars & Contact Desk */}
             {activePillar === null && (
               <div className="flex flex-col divide-y divide-border/70">
                 {PRIMARY_NAV_ITEMS.map((item, idx) =>
-                  item.contacts || item.sections || item.children ? (
+                  item.contacts || item.sections || item.children || item.items ? (
                     <button
                       key={item.label}
                       type="button"
@@ -181,12 +181,12 @@ export function MobileMenu({ isOpen, onClose }) {
 
                 <div className="flex flex-col divide-y divide-border/50">
                   {activeSection.items.map((child) =>
-                    child.external ? (
+                    child.external || child.href ? (
                       <a
                         key={child.label}
-                        href={child.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={child.href ?? '#'}
+                        target={child.href?.startsWith('http') ? '_blank' : undefined}
+                        rel={child.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
                         onClick={handleClose}
                         className="flex items-center justify-between py-3.5 text-[15px] font-medium text-neutral-900 transition-colors hover:text-forest"
                       >

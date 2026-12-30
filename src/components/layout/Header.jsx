@@ -1,129 +1,125 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ExternalLink, Menu, X } from 'lucide-react';
+import { ScrollProgressBar } from '@/components/animations/ScrollProgressBar';
 import { Container } from '@/components/layout/Container';
 import { NavDropdown } from '@/components/navigation/NavDropdown';
-import { NavItem } from '@/components/navigation/NavItem';
 import { MobileMenu } from '@/components/navigation/MobileMenu';
 import { Button } from '@/components/ui/Button';
 import { EXTERNAL_PORTALS, PRIMARY_NAV_ITEMS } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
-import { cn } from '@/utils/cn';
 
 /**
- * Shared header starting as a translucent white frosted bar with dark text over the hero
- * and transitioning to solid pure white after scrolling.
+ * Sticky white navigation bar with CII & GreenCo branding, 7 click-only dropdown menus,
+ * a smooth green scroll progress bar below it, and a hamburger menu below 1180px.
  */
 export function Header() {
-  const { pathname } = useLocation();
-  const isHomeHero = pathname === ROUTES.HOME;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
-
-  const handleDropdownOpenChange = useCallback((label, isOpen) => {
-    setOpenDropdown((prev) => {
-      if (isOpen) return label;
-      return prev === label ? null : prev;
-    });
-  }, []);
+  const navRef = useRef(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
+    if (!openDropdown) return undefined;
 
-    const onScroll = () => {
-      const scrolled = window.scrollY > 48;
-      setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
+    const handlePointerDown = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setOpenDropdown(null);
+      }
     };
 
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpenDropdown(null);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [openDropdown]);
 
   const closeMenu = () => setMobileMenuOpen(false);
-  const isAnyDropdownOpen = Boolean(openDropdown);
-  const isTopTranslucent = isHomeHero && !isScrolled && !isAnyDropdownOpen;
 
   return (
     <>
       <header
-        data-header-mode={
-          isAnyDropdownOpen ? 'solid-white' : isTopTranslucent ? 'translucent-white' : 'solid-white'
-        }
-        className={cn(
-          'z-40 transition-all duration-base ease-standard',
-          isHomeHero ? 'fixed inset-x-0 top-0' : 'sticky top-0',
-          isAnyDropdownOpen
-            ? 'border-b border-border bg-white shadow-sm'
-            : isTopTranslucent
-              ? 'border-b border-black/10 bg-white/45 backdrop-blur-[2px]'
-              : 'border-b border-border bg-white/60 backdrop-blur-md shadow-sm'
-        )}
+        data-header-mode="solid-white"
+        className="sticky top-0 z-40 w-full border-b border-[#173d2a]/10 bg-white shadow-sm"
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-[#31744c] focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to main content
         </a>
 
-        <Container size="wide" className="flex h-[74px] items-center justify-between gap-6">
-          <div className="flex items-center gap-6 lg:gap-8">
-            {/* Mobile & Desktop: Crisp CII & GreenCo Logos */}
-            <div className="inline-flex shrink-0 items-center gap-3.5 py-1">
-              <a
-                href={EXTERNAL_PORTALS.CII_HOME}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Confederation of Indian Industry (CII) Official Website"
-                className="inline-flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <img
-                  src="/logos/cii-logo.png"
-                  alt="Confederation of Indian Industry"
-                  width={140}
-                  height={44}
-                  className="h-9 w-auto object-contain sm:h-11"
-                />
-              </a>
-              <span className="h-8 w-px bg-neutral-300" aria-hidden="true" />
-              <Link
-                to={ROUTES.HOME}
-                onClick={closeMenu}
-                aria-label="CII GreenCo Rating System Home"
-                className="inline-flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <img
-                  src="/logos/greenco-logo.png"
-                  alt="GreenCo"
-                  width={48}
-                  height={48}
-                  className="h-10 w-10 object-contain sm:h-12 sm:w-12"
-                />
-              </Link>
-            </div>
-
-            <nav aria-label="Primary Navigation" className="hidden items-center gap-2 lg:flex">
-              {PRIMARY_NAV_ITEMS.map((item) =>
-                item.contacts || item.sections || item.children ? (
-                  <NavDropdown
-                    key={item.label}
-                    item={item}
-                    onOpenChange={handleDropdownOpenChange}
-                  />
-                ) : (
-                  <NavItem key={item.label} to={item.path} label={item.label} />
-                )
-              )}
-            </nav>
+        <Container
+          size="wide"
+          className="flex h-[74px] items-center justify-between gap-3 px-4 sm:px-6 min-[1280px]:gap-5 min-[1440px]:gap-8 min-[1440px]:px-10"
+        >
+          {/* CII & GreenCo Logos */}
+          <div className="inline-flex shrink-0 items-center gap-2.5 py-1 min-[1280px]:gap-3">
+            <a
+              href={EXTERNAL_PORTALS.CII_HOME}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Confederation of Indian Industry (CII) Official Website"
+              className="inline-flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#31744c]"
+            >
+              <img
+                src="/logos/cii.png"
+                alt="Confederation of Indian Industry"
+                width={140}
+                height={44}
+                className="h-8 w-auto object-contain min-[1280px]:h-9 min-[1440px]:h-10"
+              />
+            </a>
+            <span className="h-6 w-px bg-[#173d2a]/20 min-[1280px]:h-7" aria-hidden="true" />
+            <Link
+              to={ROUTES.HOME}
+              onClick={closeMenu}
+              aria-label="CII GreenCo Rating System Home"
+              className="inline-flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#31744c]"
+            >
+              <img
+                src="/logos/greenco-logo.png"
+                alt="GreenCo"
+                width={44}
+                height={44}
+                className="h-8 w-8 object-contain min-[1280px]:h-9 min-[1280px]:w-9 min-[1440px]:h-10 min-[1440px]:w-10"
+              />
+            </Link>
           </div>
 
-          <div className="flex shrink-0 items-center gap-3">
+          {/* Desktop 6-Menu Navigation (>= 1180px) */}
+          <nav
+            ref={navRef}
+            aria-label="Primary Navigation"
+            className="hidden flex-1 items-center justify-center gap-0.5 min-[1180px]:flex min-[1280px]:gap-1 min-[1440px]:gap-2.5"
+          >
+            {PRIMARY_NAV_ITEMS.map((item, idx) => (
+              <NavDropdown
+                key={item.label}
+                item={item}
+                isOpen={openDropdown === item.label}
+                onToggle={() =>
+                  setOpenDropdown((prev) => (prev === item.label ? null : item.label))
+                }
+                onClose={() => setOpenDropdown(null)}
+                alignRight={idx >= PRIMARY_NAV_ITEMS.length - 2}
+              />
+            ))}
+          </nav>
+
+          {/* Desktop CTA (>= 1180px) & Hamburger Menu Trigger (< 1180px) */}
+          <div className="flex shrink-0 items-center gap-2">
             <Button
               asChild
               size="sm"
-              className="hidden shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold shadow-sm lg:inline-flex"
+              className="hidden shrink-0 whitespace-nowrap rounded-full bg-[#31744c] px-3 py-2 text-[12px] font-semibold text-white shadow-sm hover:bg-[#173d2a] min-[1180px]:inline-flex min-[1280px]:px-4 min-[1280px]:py-2 min-[1280px]:text-[13px] min-[1440px]:px-5 min-[1440px]:py-2.5 min-[1440px]:text-[13.5px]"
             >
               <a href={EXTERNAL_PORTALS.PORTAL_LOGIN} target="_blank" rel="noopener noreferrer">
                 Apply for GreenCo Rating
@@ -134,7 +130,7 @@ export function Header() {
             <Button
               variant="ghost"
               size="icon"
-              className="rounded-none text-neutral-900 hover:bg-black/5 lg:hidden"
+              className="rounded-none text-[#173d2a] hover:bg-[#31744c]/10 min-[1180px]:hidden"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -148,6 +144,8 @@ export function Header() {
             </Button>
           </div>
         </Container>
+
+        <ScrollProgressBar />
       </header>
 
       <MobileMenu isOpen={mobileMenuOpen} onClose={closeMenu} />

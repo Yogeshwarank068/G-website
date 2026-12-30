@@ -1,48 +1,46 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 import { HERO_DATA } from '@/data/home';
-import { useCountUp } from '@/hooks/useCountUp';
 import { GSAP_MEDIA_QUERIES, getGsap } from '@/utils/gsap';
 
 /**
- * 6 verified GreenCo footprint metrics (values & names only).
+ * Why GreenCo content displayed on the right side of the hero showcase (no bullet points).
  */
-const HERO_SIX_METRICS = [
-  { value: '1,500+', numericValue: 1500, suffix: '+', label: 'Companies Working on GreenCo' },
-  { value: '1,000+', numericValue: 1000, suffix: '+', label: 'GreenCo Rated Companies' },
-  { value: '150', numericValue: 150, label: 'SMEs Working on GreenCo' },
-  { value: '120', numericValue: 120, label: 'GreenCo Rated SMEs' },
-  { value: '102', numericValue: 102, label: 'Indian Railway Units' },
-  { value: '₹5,136 Cr', numericValue: 5136, prefix: '₹', suffix: ' Cr', label: 'Savings Achieved' },
+const WHY_GREENCO_REASONS = [
+  {
+    title: 'Holistic Life-Cycle Approach',
+    description:
+      'Evaluates energy, water, renewables, waste, and supply chains under one unified framework.',
+  },
+  {
+    title: 'Measurable Business Value',
+    description:
+      'Reduces resource intensity, operating costs, and carbon emissions while boosting plant efficiency.',
+  },
+  {
+    title: 'Trusted National Benchmark',
+    description:
+      'Backed by CII-Godrej GBC for credible recognition among customers, investors, and regulators.',
+  },
 ];
 
-function MobileAnimatedMetric({ metric, index }) {
-  const { elementRef, displayValue } = useCountUp(metric.numericValue, { duration: 1.4 });
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <span
-        ref={elementRef}
-        className="block font-display text-2xl font-bold tracking-tight tabular-nums text-forest sm:text-3xl"
-      >
-        {metric.prefix ?? ''}
-        {Number(displayValue).toLocaleString()}
-        {metric.suffix ?? ''}
-      </span>
-      <span className="mt-1 block text-xs font-semibold text-neutral-800 sm:text-sm">
-        {metric.label}
-      </span>
-    </motion.div>
-  );
-}
+const MOBILE_HIGHLIGHTS = [
+  {
+    title: 'Life-Cycle Environmental Rating',
+    description: 'Assesses plant performance across 10 core sustainability parameters.',
+  },
+  {
+    title: 'Operational Resource Savings',
+    description: 'Lowers energy, water, and material intensity across daily operations.',
+  },
+  {
+    title: 'Verified Green Leadership',
+    description: 'Demonstrates credible ecological commitment to customers and regulators.',
+  },
+];
 
 /**
  * Responsive full-bleed background video hero:
@@ -53,10 +51,8 @@ function MobileAnimatedMetric({ metric, index }) {
 export function HeroSection() {
   const pinStageRef = useRef(null);
   const [activeSceneIdx, setActiveSceneIdx] = useState(0);
-  const [activeEventIdx, setActiveEventIdx] = useState(0);
 
   const reelScenes = HERO_DATA.video.reel;
-  const announcements = HERO_DATA.announcements;
 
   // Auto-cycle the 4 real-world GreenCo sustainability video frames seamlessly
   useEffect(() => {
@@ -65,14 +61,6 @@ export function HeroSection() {
     }, 4500);
     return () => window.clearInterval(reelTimer);
   }, [reelScenes.length]);
-
-  // Auto-cycle the 3 Events & Forums slides on mobile
-  useEffect(() => {
-    const eventTimer = window.setInterval(() => {
-      setActiveEventIdx((prev) => (prev + 1) % announcements.length);
-    }, 4000);
-    return () => window.clearInterval(eventTimer);
-  }, [announcements.length]);
 
   useEffect(() => {
     const stageEl = pinStageRef.current;
@@ -316,98 +304,83 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Mobile (< lg): Centered Permanent Events & Forums + Slideshow (No Progress Bar) + Plain All Events Link */}
+        {/* Mobile (< lg): Centered Headline + Explore More CTA */}
         <div className="absolute inset-0 z-30 flex items-center justify-center px-6 lg:hidden">
           <div className="mx-auto w-full max-w-md text-center text-white">
-            <span className="block text-xs font-bold uppercase tracking-widest text-[#86EFAC]">
-              Events &amp; Forums
-            </span>
-
-            <div className="mt-4 flex min-h-[120px] items-center justify-center">
-              <AnimatePresence mode="wait">
-                {(() => {
-                  const activeEvent = announcements[activeEventIdx];
-                  const slideBody = (
-                    <motion.div
-                      key={activeEvent.id}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.35, ease: 'easeOut' }}
-                      className="text-center"
-                    >
-                      <span className="block text-xs font-semibold text-[#DCFCE7]">
-                        {activeEvent.date}
-                      </span>
-                      <h2 className="mt-1.5 font-display text-xl font-bold leading-snug text-white">
-                        {activeEvent.title}
-                      </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-white/85">
-                        {activeEvent.subtitle}
-                      </p>
-                    </motion.div>
-                  );
-
-                  return activeEvent.external ? (
-                    <a
-                      key={activeEvent.id}
-                      href={activeEvent.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block"
-                    >
-                      {slideBody}
-                    </a>
-                  ) : (
-                    <Link key={activeEvent.id} to={activeEvent.href} className="block">
-                      {slideBody}
-                    </Link>
-                  );
-                })()}
-              </AnimatePresence>
-            </div>
-
+            <p className="font-display text-2xl font-semibold leading-snug tracking-tight text-white drop-shadow-md sm:text-3xl">
+              {HERO_DATA.headline}
+            </p>
             <div className="mt-5">
               <Link
-                to={ROUTES.EVENTS}
-                className="inline-block text-sm font-semibold text-white underline underline-offset-4 transition-opacity hover:opacity-80"
+                to={ROUTES.RATING}
+                className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-fast hover:-translate-y-0.5 hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                All Events
+                <span>Explore more</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Desktop Step 2: 6 Values & Names on the Right */}
+        {/* Desktop Step 2: Why GreenCo on the Right (no bullet points) */}
         <div
           data-hero-right-metrics
           className="pointer-events-none absolute inset-y-0 right-0 z-30 hidden w-1/2 items-center justify-center px-8 lg:flex xl:px-14"
         >
-          <div className="grid w-full max-w-xl grid-cols-2 gap-x-8 gap-y-8">
-            {HERO_SIX_METRICS.map((metric) => (
-              <div
-                key={metric.label}
-                data-hero-metric-item
-                className="pointer-events-auto text-left"
-              >
-                <span className="block font-display text-3xl font-bold tracking-tight text-forest xl:text-4xl">
-                  {metric.value}
-                </span>
-                <span className="mt-1.5 block text-sm font-semibold text-neutral-800 xl:text-base">
-                  {metric.label}
-                </span>
-              </div>
-            ))}
+          <div className="w-full max-w-xl space-y-6">
+            <h2
+              data-hero-metric-item
+              className="pointer-events-auto font-display text-3xl font-bold tracking-tight text-[#173d2a] xl:text-4xl"
+            >
+              Why GreenCo
+            </h2>
+            <div className="space-y-5">
+              {WHY_GREENCO_REASONS.map((reason) => (
+                <div
+                  key={reason.title}
+                  data-hero-metric-item
+                  className="pointer-events-auto text-left"
+                >
+                  <h3 className="font-display text-base font-semibold text-[#31744c] xl:text-lg">
+                    {reason.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-neutral-700 xl:text-base">
+                    {reason.description}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Mobile & Tablet Responsive Showcase (< lg): 6 Animated Values Only */}
-      <div className="w-full px-4 py-8 sm:px-6 md:py-10 lg:hidden">
+      {/* Mobile & Tablet Responsive Showcase (< lg): Editorial Why GreenCo */}
+      <div className="w-full bg-white px-5 py-9 sm:px-6 md:py-11 lg:hidden">
         <div className="mx-auto max-w-2xl">
-          <div className="grid w-full grid-cols-2 gap-x-6 gap-y-7 text-center sm:grid-cols-3">
-            {HERO_SIX_METRICS.map((metric, idx) => (
-              <MobileAnimatedMetric key={metric.label} metric={metric} index={idx} />
+          <div className="mb-6 flex items-center gap-3">
+            <span className="h-6 w-1 rounded-full bg-[#31744c]" aria-hidden="true" />
+            <h2 className="font-display text-2xl font-bold tracking-tight text-[#173d2a] sm:text-3xl">
+              Why GreenCo
+            </h2>
+          </div>
+
+          <div className="space-y-6">
+            {MOBILE_HIGHLIGHTS.map((item, idx) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: idx * 0.06 }}
+                className="border-l-2 border-[#31744c] pl-4"
+              >
+                <h3 className="font-display text-base font-bold leading-snug text-[#173d2a]">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-neutral-600 sm:text-sm">
+                  {item.description}
+                </p>
+              </motion.div>
             ))}
           </div>
         </div>

@@ -109,10 +109,10 @@ export function AboutGreenCoSection() {
   }, []);
 
   return (
-    <section id="about-greenco" aria-label="About GreenCo" className="relative bg-white">
+    <section id="about-greenco" aria-label="About GreenCo" className="relative bg-surface-dark">
       {/* Top Organic Transition Wave */}
       <div
-        className="relative -mb-px hidden overflow-hidden bg-white leading-none md:block"
+        className="relative -mb-px hidden overflow-hidden bg-surface-dark leading-none md:block"
         aria-hidden="true"
       >
         <svg

@@ -3,7 +3,6 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
-import { ScrollProgressBar } from '@/components/animations/ScrollProgressBar';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 
 /**
@@ -50,7 +49,6 @@ export function RootLayout() {
 
   return (
     <div className="flex min-h-screen w-full flex-col overflow-x-clip">
-      <ScrollProgressBar />
       <Header />
       <main id="main-content" className="w-full flex-1 overflow-x-clip">
         <ErrorBoundary>

@@ -1,49 +1,52 @@
-import { useEffect, useRef } from 'react';
-import { GSAP_MEDIA_QUERIES, getGsap, shouldReduceMotion } from '@/utils/gsap';
+import { useEffect, useState } from 'react';
 
 /**
- * Minimal GPU-composited reading progress bar driven by GSAP ScrollTrigger.
+ * Smooth thin green scroll progress bar anchored directly below the sticky nav bar.
  */
 export function ScrollProgressBar() {
-  const barRef = useRef(null);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const bar = barRef.current;
-    if (!bar || shouldReduceMotion()) {
-      return undefined;
-    }
+    if (typeof window === 'undefined') return undefined;
 
-    const { gsap } = getGsap();
-    const mm = gsap.matchMedia();
+    let rafId = null;
 
-    mm.add(GSAP_MEDIA_QUERIES.anyMotion, () => {
-      gsap.fromTo(
-        bar,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: document.documentElement,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: true,
-          },
-        }
-      );
-    });
+    const updateProgress = () => {
+      rafId = null;
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      const next = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      setProgress(next);
+    };
+
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
 
     return () => {
-      mm.revert();
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
   }, []);
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 bg-transparent"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[3px] w-full bg-[#173d2a]/10"
     >
-      <div ref={barRef} className="h-full w-full origin-left scale-x-0 bg-brand-accent" />
+      <div
+        className="h-full w-full origin-left bg-[#31744c] transition-transform duration-150 ease-out"
+        style={{ transform: `scaleX(${progress})` }}
+      />
     </div>
   );
 }

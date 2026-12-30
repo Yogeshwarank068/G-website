@@ -54,8 +54,8 @@ export const HERO_DATA = {
       title: 'CII GreenCo Summit 2026',
       subtitle: 'International Conference & Exhibition • Bharat Mandapam, New Delhi',
       date: '18–19 June 2026',
-      href: 'https://greenco.in/grncosummit/',
-      external: true,
+      href: `${ROUTES.EVENTS}#calendar`,
+      external: false,
     },
     {
       id: 'igcl-2026',
@@ -63,8 +63,8 @@ export const HERO_DATA = {
       title: 'CII Indian Green Champions League 2026',
       subtitle: 'National Online Quiz on Environmental Sustainability',
       date: '23 Apr – 23 May 2026',
-      href: 'https://greenco.in/indexigclv3.php',
-      external: true,
+      href: `${ROUTES.EVENTS}#programs`,
+      external: false,
     },
     {
       id: 'env-award-2026',
