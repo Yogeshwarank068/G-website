@@ -136,10 +136,40 @@ export default {
           from: { transform: 'translateY(0)' },
           to: { transform: 'translateY(calc(-100% - var(--gap)))' },
         },
+        'nav-enter-from-right': {
+          from: { opacity: '0', transform: 'translateX(40px)' },
+          to: { opacity: '1', transform: 'translateX(0)' },
+        },
+        'nav-enter-from-left': {
+          from: { opacity: '0', transform: 'translateX(-40px)' },
+          to: { opacity: '1', transform: 'translateX(0)' },
+        },
+        'nav-exit-to-right': {
+          from: { opacity: '1', transform: 'translateX(0)' },
+          to: { opacity: '0', transform: 'translateX(40px)' },
+        },
+        'nav-exit-to-left': {
+          from: { opacity: '1', transform: 'translateX(0)' },
+          to: { opacity: '0', transform: 'translateX(-40px)' },
+        },
+        'nav-scale-in': {
+          from: { opacity: '0', transform: 'scale(0.95)' },
+          to: { opacity: '1', transform: 'scale(1)' },
+        },
+        'nav-scale-out': {
+          from: { opacity: '1', transform: 'scale(1)' },
+          to: { opacity: '0', transform: 'scale(0.95)' },
+        },
       },
       animation: {
         marquee: 'marquee var(--duration, 32s) infinite linear',
         'marquee-vertical': 'marquee-vertical var(--duration, 32s) linear infinite',
+        'nav-enter-from-right': 'nav-enter-from-right 200ms ease-out',
+        'nav-enter-from-left': 'nav-enter-from-left 200ms ease-out',
+        'nav-exit-to-right': 'nav-exit-to-right 200ms ease-out',
+        'nav-exit-to-left': 'nav-exit-to-left 200ms ease-out',
+        'nav-scale-in': 'nav-scale-in 200ms ease-out',
+        'nav-scale-out': 'nav-scale-out 200ms ease-out',
       },
     },
   },

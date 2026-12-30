@@ -71,11 +71,11 @@ export function Footer() {
         </svg>
       </div>
 
-      <Container size="wide" className="relative z-10 space-y-12 px-4 sm:px-6 min-[1440px]:px-10">
-        {/* Top Row: Brand Column + 4 Balanced Link Columns (never collapses) */}
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-10">
-          <div className="flex flex-col items-center justify-center space-y-4 text-center lg:col-span-3 lg:pt-1">
-            <div className="inline-flex items-center gap-5">
+      <Container size="wide" className="relative z-10 mx-auto max-w-[1600px] space-y-12 px-4 sm:px-6 min-[1440px]:px-10">
+        {/* Top Row: Brand Column (full row < xl so logos never overlap, side-by-side >= xl) + 4 Link Columns */}
+        <div className="grid grid-cols-1 items-start gap-10 xl:grid-cols-12 xl:gap-10">
+          <div className="flex flex-col items-center justify-center space-y-4 text-center xl:col-span-3 xl:pt-1">
+            <div className="inline-flex flex-wrap items-center justify-center gap-4 sm:gap-5">
               <a
                 href={EXTERNAL_PORTALS.CII_HOME}
                 target="_blank"
@@ -86,12 +86,12 @@ export function Footer() {
                 <img
                   src="/logos/cii-logo.png"
                   alt="Confederation of Indian Industry"
-                  width={240}
-                  height={74}
-                  className="h-14 w-auto object-contain brightness-0 invert sm:h-16"
+                  width={200}
+                  height={62}
+                  className="h-12 w-auto object-contain brightness-0 invert sm:h-14"
                 />
               </a>
-              <span className="h-11 w-px bg-white/25 sm:h-12" aria-hidden="true" />
+              <span className="h-10 w-px bg-white/25 sm:h-12" aria-hidden="true" />
               <Link
                 to={ROUTES.HOME}
                 aria-label="CII GreenCo Rating System Home"
@@ -100,9 +100,9 @@ export function Footer() {
                 <img
                   src="/logos/greenco-logo.png"
                   alt="GreenCo"
-                  width={80}
-                  height={80}
-                  className="h-14 w-14 object-contain sm:h-16 sm:w-16"
+                  width={64}
+                  height={64}
+                  className="h-12 w-12 object-contain sm:h-14 sm:w-14"
                 />
               </Link>
             </div>
@@ -112,7 +112,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-[0.75fr_1.15fr_1.1fr_1.25fr] lg:gap-6 xl:gap-8">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4 xl:col-span-9 xl:grid-cols-[0.75fr_1.15fr_1.1fr_1.25fr] xl:gap-8">
             <nav aria-label="Footer Navigation" className="space-y-4">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4ADE80]">
                 Navigation

@@ -10,8 +10,9 @@ import { EXTERNAL_PORTALS, PRIMARY_NAV_ITEMS } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
 
 /**
- * Sticky white navigation bar with CII & GreenCo branding, 7 click-only dropdown menus,
- * a smooth green scroll progress bar below it, and a hamburger menu below 1180px.
+ * Sticky white navigation bar with CII & GreenCo branding, 6 click-only dropdown menus
+ * spaced comfortably across the row, a smooth green scroll progress bar, and a
+ * hamburger menu below 1180px.
  */
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -58,7 +59,7 @@ export function Header() {
 
         <Container
           size="wide"
-          className="flex h-[74px] items-center justify-between gap-3 px-4 sm:px-6 min-[1280px]:gap-5 min-[1440px]:gap-8 min-[1440px]:px-10"
+          className="flex h-[74px] items-center justify-between gap-2 px-4 sm:px-6 min-[1280px]:gap-4 min-[1440px]:gap-6 min-[1440px]:px-10"
         >
           {/* CII & GreenCo Logos */}
           <div className="inline-flex shrink-0 items-center gap-2.5 py-1 min-[1280px]:gap-3">
@@ -94,11 +95,11 @@ export function Header() {
             </Link>
           </div>
 
-          {/* Desktop 6-Menu Navigation (>= 1180px) */}
+          {/* Desktop 6-Menu Navigation (>= 1180px) with breathable spacing */}
           <nav
             ref={navRef}
             aria-label="Primary Navigation"
-            className="hidden flex-1 items-center justify-center gap-0.5 min-[1180px]:flex min-[1280px]:gap-1 min-[1440px]:gap-2.5"
+            className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 min-[1180px]:flex min-[1280px]:gap-1 min-[1440px]:gap-4"
           >
             {PRIMARY_NAV_ITEMS.map((item, idx) => (
               <NavDropdown
@@ -119,7 +120,7 @@ export function Header() {
             <Button
               asChild
               size="sm"
-              className="hidden shrink-0 whitespace-nowrap rounded-full bg-[#31744c] px-3 py-2 text-[12px] font-semibold text-white shadow-sm hover:bg-[#173d2a] min-[1180px]:inline-flex min-[1280px]:px-4 min-[1280px]:py-2 min-[1280px]:text-[13px] min-[1440px]:px-5 min-[1440px]:py-2.5 min-[1440px]:text-[13.5px]"
+              className="hidden shrink-0 whitespace-nowrap rounded-full bg-[#31744c] px-3 py-2 text-[12px] font-semibold text-white shadow-sm hover:bg-[#173d2a] min-[1180px]:inline-flex min-[1280px]:px-3.5 min-[1280px]:text-[12.5px] min-[1440px]:px-5 min-[1440px]:py-2.5 min-[1440px]:text-[13.5px]"
             >
               <a href={EXTERNAL_PORTALS.PORTAL_LOGIN} target="_blank" rel="noopener noreferrer">
                 Apply for GreenCo Rating

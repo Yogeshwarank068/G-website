@@ -224,22 +224,22 @@ export function AboutGreenCoSection() {
               onBlurCapture={() => setIsPaused(false)}
               className="relative overflow-hidden rounded-[2rem] border border-border/80 bg-white px-6 py-6 shadow-[0_32px_80px_-24px_rgba(20,83,45,0.22)] sm:px-10 sm:py-8"
             >
-              {/* Subtle GreenCo Watermark */}
+              {/* GreenCo Watermark (40-50% visibility) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 flex select-none items-center justify-center gap-3 opacity-[0.05]"
+                className="pointer-events-none absolute inset-0 flex select-none items-center justify-center gap-3 opacity-40"
               >
                 <img
                   src="/logos/greenco-logo.png"
                   alt=""
-                  className="h-24 w-24 object-contain grayscale sm:h-28 sm:w-28"
+                  className="h-24 w-24 object-contain opacity-60 sm:h-28 sm:w-28"
                 />
-                <span className="font-display text-4xl font-extrabold tracking-tight text-[#173d2a] sm:text-5xl">
+                <span className="font-display text-4xl font-extrabold tracking-tight text-[#31744c]/40 sm:text-5xl">
                   GreenCo
                 </span>
               </div>
 
-              <div className="relative z-10 flex h-[175px] items-center justify-center sm:h-[140px] lg:h-[130px]">
+              <div className="relative z-10 flex h-[205px] items-center justify-center sm:h-[150px] lg:h-[135px]">
                 <AnimatePresence mode="wait">
                   <motion.blockquote
                     key={activeQuote.key}
