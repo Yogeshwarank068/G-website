@@ -218,7 +218,7 @@ export function HeroSection() {
       <div
         ref={pinStageRef}
         data-hero-stage
-        className="relative flex h-[100dvh] min-h-[560px] w-full items-center justify-center overflow-hidden bg-white lg:h-screen"
+        className="relative flex h-[100dvh] min-h-[500px] w-full items-center justify-center overflow-hidden bg-white lg:h-screen"
       >
         {/* Centered Shrinking Circular Background Video Container */}
         <div
@@ -325,9 +325,9 @@ export function HeroSection() {
         {/* Desktop Step 2: Why GreenCo on the Right (no bullet points) */}
         <div
           data-hero-right-metrics
-          className="pointer-events-none absolute inset-y-0 right-0 z-30 hidden w-1/2 items-center justify-center px-8 lg:flex xl:px-14"
+          className="pointer-events-none absolute inset-y-0 right-0 z-30 hidden w-1/2 items-center justify-center px-8 py-6 lg:flex xl:px-14"
         >
-          <div className="w-full max-w-xl space-y-6">
+          <div className="max-h-[85vh] w-full max-w-xl space-y-5 overflow-y-auto pr-1 xl:space-y-6">
             <h2
               data-hero-metric-item
               className="pointer-events-auto font-display text-3xl font-bold tracking-tight text-[#173d2a] xl:text-4xl"

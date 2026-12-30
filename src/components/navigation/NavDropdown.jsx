@@ -59,7 +59,7 @@ export function NavDropdown({ item, isOpen, onToggle, onClose }) {
               animate={DROPDOWN_TRANSITION.animate}
               exit={DROPDOWN_TRANSITION.exit}
               transition={DROPDOWN_TRANSITION.transition}
-              className="fixed inset-x-0 top-[74px] z-50 min-h-[40vh] border-y border-[#173d2a]/15 bg-white shadow-xl"
+              className="fixed inset-x-0 top-[74px] z-50 max-h-[calc(100vh-74px)] min-h-[40vh] overflow-y-auto border-y border-[#173d2a]/15 bg-white shadow-xl"
             >
               <Container
                 size="wide"
