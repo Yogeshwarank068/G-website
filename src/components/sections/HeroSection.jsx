@@ -283,16 +283,16 @@ export function HeroSection() {
         {/* Accessible screen-reader heading while keeping initial hero video unobstructed */}
         <h1 className="sr-only">CII GreenCo</h1>
 
-        {/* Desktop (lg+): Middle-Left-Bottom Headline + Explore More CTA */}
+        {/* Desktop (lg+): Centered Headline + Explore More CTA */}
         <div
           data-hero-intro
-          className="pointer-events-none absolute inset-x-0 bottom-16 z-30 hidden px-8 lg:block xl:bottom-20 xl:px-14"
+          className="pointer-events-none absolute inset-0 z-30 hidden items-center justify-center px-8 lg:flex xl:px-14"
         >
-          <div className="pointer-events-auto max-w-2xl">
+          <div className="pointer-events-auto max-w-2xl text-center">
             <p className="font-display text-3xl font-semibold leading-snug tracking-tight text-white drop-shadow-md xl:text-4xl">
               {HERO_DATA.headline}
             </p>
-            <div className="mt-5">
+            <div className="mt-6 flex justify-center">
               <Link
                 to={ROUTES.RATING}
                 className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-fast hover:-translate-y-0.5 hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -327,7 +327,7 @@ export function HeroSection() {
           data-hero-right-metrics
           className="pointer-events-none absolute inset-y-0 right-0 z-30 hidden w-1/2 items-center justify-center px-8 py-6 lg:flex xl:px-14"
         >
-          <div className="max-h-[85vh] w-full max-w-xl space-y-5 overflow-y-auto pr-1 xl:space-y-6">
+          <div className="w-full max-w-xl space-y-5 xl:space-y-6">
             <h2
               data-hero-metric-item
               className="pointer-events-auto font-display text-3xl font-bold tracking-tight text-[#173d2a] xl:text-4xl"

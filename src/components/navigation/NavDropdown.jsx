@@ -59,11 +59,11 @@ export function NavDropdown({ item, isOpen, onToggle, onClose }) {
               animate={DROPDOWN_TRANSITION.animate}
               exit={DROPDOWN_TRANSITION.exit}
               transition={DROPDOWN_TRANSITION.transition}
-              className="fixed inset-x-0 top-[74px] z-50 max-h-[calc(100vh-74px)] min-h-[40vh] overflow-y-auto border-y border-[#173d2a]/15 bg-white shadow-xl"
+              className="fixed inset-x-0 top-[74px] z-50 max-h-[calc(100vh-74px)] overflow-y-auto border-y border-[#173d2a]/15 bg-white shadow-xl"
             >
               <Container
                 size="wide"
-                className="flex min-h-[40vh] flex-col justify-center px-4 py-8 sm:px-6 min-[1440px]:px-10"
+                className="px-4 py-8 sm:px-6 sm:py-10 min-[1440px]:px-10"
               >
                 <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#31744c]">
                   {item.label}

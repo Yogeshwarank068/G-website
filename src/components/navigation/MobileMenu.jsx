@@ -117,8 +117,56 @@ export function MobileMenu({ isOpen, onClose }) {
               </div>
             )}
 
+            {/* Level 2: Direct Links for Flat Dropdown Menus (items array) */}
+            {activePillar !== null && !activePillar.contacts && !activePillar.sections && activePillar.items && (
+              <div className="space-y-5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedPillarIdx(null)}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-[#31744c]"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  <span>Main menu</span>
+                </button>
+
+                <div className="border-b border-border pb-3">
+                  <p className="font-display text-2xl font-bold tracking-tight text-[#173d2a]">
+                    {activePillar.label}
+                  </p>
+                </div>
+
+                <div className="flex flex-col divide-y divide-border/50">
+                  {activePillar.items.map((child) =>
+                    child.path ? (
+                      <Link
+                        key={child.label}
+                        to={child.path}
+                        onClick={handleClose}
+                        className="flex items-center justify-between py-3.5 text-[15px] font-medium text-[#173d2a] transition-colors hover:text-[#31744c]"
+                      >
+                        <span>{child.label}</span>
+                        <ArrowRight className="h-4 w-4 text-[#31744c]" aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      <a
+                        key={child.label}
+                        href={child.href ?? '#'}
+                        target={child.href?.startsWith('http') ? '_blank' : undefined}
+                        rel={child.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        onClick={handleClose}
+                        className="flex items-center justify-between py-3.5 text-[15px] font-medium text-[#173d2a] transition-colors hover:text-[#31744c]"
+                      >
+                        <span>{child.label}</span>
+                        <ExternalLink className="h-4 w-4 text-[#31744c]" aria-hidden="true" />
+                      </a>
+                    )
+                  )}
+                </div>
+              </div>
+            )}
+
             {/* Level 2: Pillar Sections */}
-            {activePillar !== null && !activePillar.contacts && activeSection === null && (
+            {activePillar !== null && !activePillar.contacts && activePillar.sections && activeSection === null && (
               <div className="space-y-5">
                 <button
                   type="button"

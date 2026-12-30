@@ -21,14 +21,14 @@ export const EXTERNAL_PORTALS = {
  * Flat footer navigation links covering all main corporate pages.
  */
 export const FOOTER_NAV_ITEMS = [
-  { label: 'Our Roots', path: ROUTES.ABOUT },
+  { label: 'About Us', path: ROUTES.ABOUT },
   { label: 'GreenCo Rating', path: ROUTES.RATING },
   { label: 'Solutions & Services', path: ROUTES.SOLUTIONS },
+  { label: 'Impact & Initiatives', path: ROUTES.IMPACT },
   { label: 'Rated Companies', path: ROUTES.COMPANIES },
-  { label: 'Initiatives', path: ROUTES.INITIATIVES },
   { label: 'Knowledge Centre', path: ROUTES.RESOURCES },
-  { label: 'Events', path: ROUTES.EVENTS },
-  { label: 'Contact Desk', path: ROUTES.CONTACT },
+  { label: 'Events & Engagement', path: ROUTES.EVENTS },
+  { label: 'Contact Us', path: ROUTES.CONTACT },
 ];
 
 /**

@@ -6,13 +6,14 @@ import { Container } from '@/components/layout/Container';
 import { EXTERNAL_PORTALS, FOOTER_NAV_ITEMS } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
 import { siteConfig } from '@/config/site';
+import { CERTIFICATIONS_AND_SERVICES_DATA } from '@/data/home';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 
-const PORTAL_LINKS = [
-  { label: 'GreenCo Assessment Portal', href: EXTERNAL_PORTALS.PORTAL_LOGIN },
-  { label: 'GreenCo E-Learning', href: EXTERNAL_PORTALS.ELEARNING },
-  { label: 'Environmental Best Practices Award', href: EXTERNAL_PORTALS.ENV_AWARD },
-  { label: 'CII GreenCo Summit 2026', href: EXTERNAL_PORTALS.GREENCO_SUMMIT },
+const FOOTER_EVENT_TITLES = [
+  'CII Indian Green Champions League 2026',
+  'CII GreenCo Summit 2026',
+  'Environmental Best Practices Award 2026',
+  'Waste Management Summit 2026',
 ];
 
 /**
@@ -70,106 +71,147 @@ export function Footer() {
         </svg>
       </div>
 
-      <Container size="wide" className="relative z-10 space-y-12">
-        {/* Top Row: Larger Unboxed Logos Only + Navigation + Portals + Social */}
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-10 xl:gap-16">
-          <div className="flex items-center justify-center">
-            <div className="inline-flex items-center gap-6">
+      <Container size="wide" className="relative z-10 space-y-12 px-4 sm:px-6 min-[1440px]:px-10">
+        {/* Top Row: Brand Column + 4 Balanced Link Columns (never collapses) */}
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-10">
+          <div className="flex flex-col items-center justify-center space-y-4 text-center lg:col-span-3 lg:pt-1">
+            <div className="inline-flex items-center gap-5">
               <a
                 href={EXTERNAL_PORTALS.CII_HOME}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Confederation of Indian Industry (CII) Official Website"
-                className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                className="inline-flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
               >
                 <img
                   src="/logos/cii-logo.png"
                   alt="Confederation of Indian Industry"
-                  width={220}
-                  height={68}
-                  className="h-16 w-auto object-contain brightness-0 invert sm:h-20"
+                  width={240}
+                  height={74}
+                  className="h-14 w-auto object-contain brightness-0 invert sm:h-16"
                 />
               </a>
-              <span className="h-12 w-px bg-white/25 sm:h-14" aria-hidden="true" />
+              <span className="h-11 w-px bg-white/25 sm:h-12" aria-hidden="true" />
               <Link
                 to={ROUTES.HOME}
                 aria-label="CII GreenCo Rating System Home"
-                className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                className="inline-flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
               >
                 <img
                   src="/logos/greenco-logo.png"
                   alt="GreenCo"
                   width={80}
                   height={80}
-                  className="h-16 w-16 object-contain sm:h-20 sm:w-20"
+                  className="h-14 w-14 object-contain sm:h-16 sm:w-16"
                 />
               </Link>
             </div>
+            <p className="max-w-xs text-xs leading-relaxed text-white/70 sm:text-sm">
+              CII-Sohrabji Godrej Green Business Centre — Advancing holistic environmental
+              sustainability across Indian industry.
+            </p>
           </div>
 
-          <nav aria-label="Footer Navigation" className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4ADE80]">
-              Navigation
-            </p>
-            <ul className="space-y-2.5">
-              {FOOTER_NAV_ITEMS.map((item) => (
-                <li key={item.path}>
-                  <Link
-                    to={item.path}
-                    className="text-sm text-white/75 transition-colors duration-fast hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-[0.75fr_1.15fr_1.1fr_1.25fr] lg:gap-6 xl:gap-8">
+            <nav aria-label="Footer Navigation" className="space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4ADE80]">
+                Navigation
+              </p>
+              <ul className="space-y-2">
+                {FOOTER_NAV_ITEMS.map((item) => (
+                  <li key={item.path}>
+                    <Link
+                      to={item.path}
+                      className="text-sm text-white/75 transition-colors duration-fast hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <div className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4ADE80]">
-              Official Portals & Summits
-            </p>
-            <ul className="space-y-2.5">
-              {PORTAL_LINKS.map((portal) => (
-                <li key={portal.href}>
-                  <a
-                    href={portal.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm text-white/75 transition-colors duration-fast hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-                  >
-                    <span>{portal.label}</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div className="space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4ADE80]">
+                Events
+              </p>
+              <ul className="space-y-2">
+                {FOOTER_EVENT_TITLES.map((title) => (
+                  <li key={title}>
+                    <Link
+                      to={`${ROUTES.EVENTS}#calendar`}
+                      className="text-sm text-white/75 transition-colors duration-fast hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                    >
+                      {title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4ADE80]">
-              Social
-            </p>
-            <ul className="space-y-2.5">
-              {siteConfig.socialLinks.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm text-white/75 transition-colors duration-fast hover:text-[#4ADE80] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-                  >
-                    <span>{social.label}</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4ADE80]">
+                Services
+              </p>
+              <ul className="space-y-2">
+                {CERTIFICATIONS_AND_SERVICES_DATA.services.map((service) => (
+                  <li key={service.code}>
+                    <Link
+                      to={`${ROUTES.CONTACT}?service=${encodeURIComponent(service.title)}`}
+                      className="text-sm text-white/75 transition-colors duration-fast hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                    >
+                      {service.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-6">
+              <div className="space-y-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4ADE80]">
+                  Certifications
+                </p>
+                <ul className="space-y-2">
+                  {CERTIFICATIONS_AND_SERVICES_DATA.certifications.map((cert) => (
+                    <li key={cert.title}>
+                      <Link
+                        to={`${ROUTES.SOLUTIONS}#certifications`}
+                        className="text-sm text-white/75 transition-colors duration-fast hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                      >
+                        {cert.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4ADE80]">
+                  Social
+                </p>
+                <ul className="space-y-2">
+                  {siteConfig.socialLinks.map((social) => (
+                    <li key={social.label}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm text-white/75 transition-colors duration-fast hover:text-[#4ADE80] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                      >
+                        <span>{social.label}</span>
+                        <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Copyright Bar */}
-        <div className="flex items-center justify-between border-t border-white/10 pt-6 text-xs text-white/65">
+        {/* Bottom Copyright Bar (Centered) */}
+        <div className="flex items-center justify-center border-t border-white/10 pt-6 text-center text-xs text-white/65">
           <p>
             &copy; {currentYear} {siteConfig.organization}. All rights reserved.
           </p>

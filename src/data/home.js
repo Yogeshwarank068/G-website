@@ -164,7 +164,7 @@ export const ABOUT_GREENCO_DATA = {
     {
       key: 'mission',
       label: 'Mission',
-      text: 'Help Indian industry make a substantial improvement in environmental performance, saving both natural and financial resources.',
+      text: 'GreenCo mission is to help Indian industry make a substantial improvement in their environmental performance, thereby saving both natural and financial resources.',
     },
     {
       key: 'strategy',

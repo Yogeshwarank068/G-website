@@ -16,12 +16,13 @@ import { GSAP_MEDIA_QUERIES, getGsap } from '@/utils/gsap';
  */
 export function AboutGreenCoSection() {
   const stageRef = useRef(null);
-  const quotes = ABOUT_GREENCO_DATA.pillars.map((pillar) => ({
-    key: pillar.key,
-    text:
-      pillar.text ||
-      'Create a GreenCo movement across the country by building widespread awareness on green practices in Indian industry and partnering with enterprises across diverse manufacturing and service sectors.',
-  }));
+  const quotes = ABOUT_GREENCO_DATA.pillars
+    .filter((pillar) => pillar.key !== 'strategy' && pillar.text)
+    .map((pillar) => ({
+      key: pillar.key,
+      label: pillar.label,
+      text: pillar.text,
+    }));
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -221,23 +222,40 @@ export function AboutGreenCoSection() {
               onMouseLeave={() => setIsPaused(false)}
               onFocusCapture={() => setIsPaused(true)}
               onBlurCapture={() => setIsPaused(false)}
-              className="overflow-hidden rounded-[2rem] border border-border/80 bg-white px-6 py-8 shadow-[0_32px_80px_-24px_rgba(20,83,45,0.22)] sm:px-12 sm:py-10"
+              className="relative overflow-hidden rounded-[2rem] border border-border/80 bg-white px-6 py-6 shadow-[0_32px_80px_-24px_rgba(20,83,45,0.22)] sm:px-10 sm:py-8"
             >
-              <div className="flex min-h-[112px] items-center justify-center">
+              {/* Subtle GreenCo Watermark */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex select-none items-center justify-center gap-3 opacity-[0.05]"
+              >
+                <img
+                  src="/logos/greenco-logo.png"
+                  alt=""
+                  className="h-24 w-24 object-contain grayscale sm:h-28 sm:w-28"
+                />
+                <span className="font-display text-4xl font-extrabold tracking-tight text-[#173d2a] sm:text-5xl">
+                  GreenCo
+                </span>
+              </div>
+
+              <div className="relative z-10 flex h-[175px] items-center justify-center sm:h-[140px] lg:h-[130px]">
                 <AnimatePresence mode="wait">
                   <motion.blockquote
                     key={activeQuote.key}
-                    initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
+                    initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
+                    exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
                     transition={{ duration: 0.35, ease: MOTION_EASE.standard }}
-                    className="mx-auto flex max-w-4xl flex-col items-center text-center"
+                    className="mx-auto flex max-w-3xl flex-col items-center text-center"
                   >
-                    <Quote
-                      className="mb-3 h-7 w-7 text-primary/25 sm:h-8 sm:w-8"
-                      aria-hidden="true"
-                    />
-                    <p className="font-display text-lg font-medium leading-relaxed tracking-[-0.01em] text-forest sm:text-xl lg:text-[1.375rem]">
+                    <div className="mb-2 inline-flex items-center gap-2">
+                      <Quote className="h-4 w-4 text-[#31744c]/60" aria-hidden="true" />
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#31744c]">
+                        {activeQuote.label}
+                      </span>
+                    </div>
+                    <p className="font-display text-base font-medium leading-relaxed tracking-[-0.01em] text-[#173d2a] sm:text-lg lg:text-xl">
                       “{activeQuote.text}”
                     </p>
                   </motion.blockquote>
