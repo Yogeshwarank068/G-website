@@ -4,198 +4,204 @@ import { EVENTS_PAGE_DATA } from '@/data/events';
 import {
   ABOUT_GREENCO_DATA,
   CERTIFICATIONS_AND_SERVICES_DATA,
-  NATIONAL_SCORECARD_DATA,
   RATING_FRAMEWORK_DATA,
 } from '@/data/home';
 import { RATING_PAGE_DATA } from '@/data/rating';
-import { CASE_STUDIES_DATA, FACILITATORS_DIRECTORY, RESOURCES_PAGE_DATA } from '@/data/resources';
+import { RESOURCES_PAGE_DATA } from '@/data/resources';
 
 /**
  * Dedicated microsite definitions for every dropdown menu item across PRIMARY_NAV_ITEMS.
- * Each slug renders an isolated, topic-specific page instead of a generic parent page.
+ * Structured for 4 clean editorial sections (Header band, Overview, Key Focus, Closing CTA)
+ * without numerical stat boxes or capsule badges.
  */
 export const TOPIC_MICROSITES = {
   // 1. About Us
   'council-overview-and-purpose': {
-    eyebrow: 'About Us • Council & Purpose',
+    eyebrow: 'About Us',
     title: 'Council Overview & Purpose',
     description:
-      'Confederation of Indian Industry (CII) institutional mandate and GreenCo’s founding purpose: Make India one of the Global Leaders in Green Businesses.',
+      'Confederation of Indian Industry (CII) institutional mandate and GreenCo’s founding purpose to position India among global leaders in green business.',
     category: 'About Us',
     categoryPath: ROUTES.ABOUT,
-    metrics: ABOUT_PAGE_DATA.ciiOverview.metrics,
-    highlights: [
+    callout: 'Make India one of the Global Leaders in Green Businesses.',
+    scopeRows: [
+      { label: 'Parent Institution', value: 'Confederation of Indian Industry (CII)' },
+      { label: 'Centre of Excellence', value: 'CII–Sohrabji Godrej Green Business Centre' },
+      { label: 'Approach', value: 'Voluntary, life-cycle environmental stewardship' },
+    ],
+    overviewHeading: 'Institutional Purpose & Mandate',
+    overviewParagraphs: [
+      ABOUT_GREENCO_DATA.pillars[0].text,
+      ABOUT_PAGE_DATA.ciiOverview.theme,
+      ...ABOUT_PAGE_DATA.ciiOverview.paragraphs,
+    ],
+    focusHeading: 'Core Council Priorities',
+    focusItems: [
       {
-        title: 'Founding Purpose',
-        text: ABOUT_GREENCO_DATA.pillars[0].text,
+        title: 'Industry-Led Environmental Governance',
+        text: 'Partnering industry, government, and civil society through advisory and consultative processes to build sustainable competitiveness.',
       },
       {
-        title: '2024–25 CII Theme',
-        text: ABOUT_PAGE_DATA.ciiOverview.theme,
+        title: 'Beyond Regulatory Compliance',
+        text: 'Encouraging voluntary life-cycle excellence across energy, water, materials, and greenhouse gas management.',
       },
-      ...ABOUT_PAGE_DATA.ciiOverview.paragraphs.map((p, idx) => ({
-        title: `Institutional Mandate 0${idx + 1}`,
-        text: p,
-      })),
+      {
+        title: 'Clean Technology & Innovation',
+        text: 'Promoting clean technology adoption and peer benchmarking through CII Centres of Excellence.',
+      },
     ],
     ctaLabel: 'Visit CII Official Website',
     ctaHref: 'https://www.cii.in/',
     ctaExternal: true,
   },
   'vision-mission-and-journey': {
-    eyebrow: 'About Us • Vision & Mission',
+    eyebrow: 'About Us',
     title: 'Vision, Mission & Journey',
     description:
-      'Building environmental performance benchmarks across Indian industry since 2011 through voluntary life-cycle excellence.',
+      'Building environmental performance benchmarks across Indian industry through voluntary life-cycle excellence.',
     category: 'About Us',
     categoryPath: ROUTES.ABOUT,
-    metrics: [
-      { value: '2011', label: 'Year GreenCo Launched' },
-      { value: '1,000+', label: 'GreenCo Rated Companies' },
-      { value: '1,500+', label: 'Companies Working on GreenCo' },
-      { value: '₹5,136 Cr', label: 'Verified Resource Savings' },
+    overviewHeading: 'Guiding Direction',
+    overviewParagraphs: [
+      ABOUT_GREENCO_DATA.description,
+      `Vision: ${ABOUT_GREENCO_DATA.pillars[1].text}`,
+      `Mission: ${ABOUT_GREENCO_DATA.pillars[2].text}`,
     ],
-    highlights: [
-      {
-        title: 'Vision',
-        text: ABOUT_GREENCO_DATA.pillars[1].text,
-      },
-      {
-        title: 'Mission',
-        text: ABOUT_GREENCO_DATA.pillars[2].text,
-      },
-      {
-        title: 'Strategy',
-        text: ABOUT_GREENCO_DATA.pillars[3].points.join(' • '),
-      },
-    ],
-    ctaLabel: 'Apply for GreenCo Rating',
-    ctaTo: `${ROUTES.CONTACT}?service=GreenCo+Rating+Application`,
+    focusHeading: 'Strategic Pillars',
+    focusItems: ABOUT_GREENCO_DATA.pillars[3].points.map((point, idx) => ({
+      title: `Strategic Pillar 0${idx + 1}`,
+      text: point,
+    })),
+    ctaLabel: 'Explore Rating System',
+    ctaTo: ROUTES.RATING,
   },
   'leadership-and-governance': {
-    eyebrow: 'About Us • Leadership & Governance',
+    eyebrow: 'About Us',
     title: 'Leadership & Governance',
     description:
-      'GreenCo Council leadership, CII-Godrej GBC technical counsellors, and sustainability career opportunities.',
+      'GreenCo Council leadership, CII-Godrej GBC technical counsellors, and sustainability career pathways.',
     category: 'About Us',
     categoryPath: ROUTES.ABOUT,
-    metrics: [
-      { value: '12', label: 'Regional GreenCo Forums' },
-      { value: '135', label: 'Accredited GreenCo Facilitators' },
-      { value: 'Hyderabad', label: 'CII-Godrej GBC Headquarters' },
-      { value: 'Pan-India', label: 'Assessment & Advisory Reach' },
+    overviewHeading: 'Technical Leadership & Stewardship',
+    overviewParagraphs: [
+      ABOUT_PAGE_DATA.careers.description,
+      ABOUT_PAGE_DATA.careers.note,
+      `Headquarters: ${ABOUT_PAGE_DATA.careers.address}`,
     ],
-    highlights: [
+    focusHeading: 'Governance & Assessment Desk',
+    focusItems: [
       {
         title: ABOUT_PAGE_DATA.careers.executiveDirector.name,
-        text: `${ABOUT_PAGE_DATA.careers.executiveDirector.role} • ${ABOUT_PAGE_DATA.careers.executiveDirector.email} • ${ABOUT_PAGE_DATA.careers.executiveDirector.phone}`,
+        text: `${ABOUT_PAGE_DATA.careers.executiveDirector.role} — ${ABOUT_PAGE_DATA.careers.executiveDirector.email}`,
       },
       {
-        title: 'Headquarters Address',
-        text: ABOUT_PAGE_DATA.careers.address,
+        title: 'Independent Assessment Panel',
+        text: 'Domain experts and CII representatives oversee impartial on-site audits and Judges’ Panel reviews.',
       },
       {
-        title: 'Technical & Assessment Careers',
-        text: ABOUT_PAGE_DATA.careers.note,
+        title: 'Technical & Engineering Roles',
+        text: 'Opportunities for sustainability engineers, life-cycle analysts, and sector specialists across India.',
       },
     ],
     ctaLabel: 'Connect With Leadership Desk',
     ctaTo: ROUTES.CONTACT,
   },
   'cii-green-business-centre': {
-    eyebrow: 'About Us • Centre of Excellence',
+    eyebrow: 'About Us',
     title: 'CII Green Business Centre',
     description:
       'CII–Sohrabji Godrej Green Business Centre (GBC): institutional roots, green campus, and industrial sustainability mandate.',
     category: 'About Us',
     categoryPath: ROUTES.ABOUT,
-    metrics: [
-      { value: '120+', label: 'Industry Experts Consulted at Launch' },
-      { value: '10', label: 'Ecological Evaluation Parameters' },
-      { value: '1,000', label: 'Total Assessment Points' },
-      { value: '2', label: 'SPCB MoUs (RSPCB & KSPCB)' },
+    overviewHeading: 'The Institution Behind GreenCo',
+    overviewParagraphs: [
+      ABOUT_PAGE_DATA.gbcSection.description,
+      'Through stakeholder consultation with industry leaders, policymakers, and environmental specialists, CII-Godrej GBC established GreenCo as a holistic life-cycle standard.',
     ],
-    highlights: ABOUT_PAGE_DATA.gbcSection.highlights,
+    focusHeading: 'Institutional Pillars',
+    focusItems: ABOUT_PAGE_DATA.gbcSection.highlights,
     ctaLabel: 'Explore Rating Framework',
     ctaTo: ROUTES.RATING,
   },
 
   // 2. GreenCo Rating
   'framework-and-criteria': {
-    eyebrow: 'GreenCo Rating • Evaluation Matrix',
+    eyebrow: 'GreenCo Rating',
     title: 'Framework & Criteria',
     description:
-      '1,000-point life-cycle evaluation across 10 holistic environmental parameters for manufacturing plants and service facilities.',
+      'Holistic life-cycle evaluation across environmental parameters for manufacturing plants and service facilities.',
     category: 'GreenCo Rating',
     categoryPath: ROUTES.RATING,
-    metrics: [
-      { value: '1,000 pts', label: 'Total Holistic Score' },
-      { value: '10', label: 'Environmental Parameters' },
-      { value: '3 Years', label: 'Certification Validity' },
-      { value: '6 Months', label: 'Assessment Cycle' },
+    overviewHeading: 'Life-Cycle Evaluation Approach',
+    overviewParagraphs: [
+      RATING_FRAMEWORK_DATA.description,
+      'Each facility is assessed across energy, greenhouse gases, water, materials, product stewardship, supply chain, ecology, management systems, and innovation.',
     ],
-    highlights: RATING_FRAMEWORK_DATA.parameters.map((param) => ({
-      title: `${param.name} (${param.points} pts)`,
+    focusHeading: 'Core Evaluation Parameters',
+    focusItems: RATING_FRAMEWORK_DATA.parameters.map((param) => ({
+      title: param.name,
       text: param.focus,
     })),
-    ctaLabel: 'Download Version 3 Guidelines',
+    ctaLabel: 'Download Reference Guides',
     ctaTo: ROUTES.RESOURCES,
   },
   'rating-levels-and-benefits': {
-    eyebrow: 'GreenCo Rating • Tiers & Gains',
+    eyebrow: 'GreenCo Rating',
     title: 'Rating Levels & Benefits',
     description:
-      'Bronze to Platinum+ certification tiers, operational resource savings, and verified national scorecard gains.',
+      'Recognition tiers from Bronze to Platinum+ alongside operational, resource, and strategic benefits for adopting facilities.',
     category: 'GreenCo Rating',
     categoryPath: ROUTES.RATING,
-    metrics: RATING_PAGE_DATA.recognitionTiers.map((t) => ({
-      value: t.threshold,
-      label: `${t.tier} Tier`,
-    })),
-    highlights: RATING_PAGE_DATA.benefits.corporateBenefits.slice(0, 6).map((benefit, i) => ({
-      title: `Enterprise Benefit 0${i + 1}`,
+    overviewHeading: 'Why Leading Facilities Adopt GreenCo',
+    overviewParagraphs: [
+      RATING_PAGE_DATA.description,
+      'Facilities progress through Bronze, Silver, Gold, Platinum, and Platinum+ recognition levels based on verified environmental performance.',
+    ],
+    focusHeading: 'Key Enterprise Benefits',
+    focusItems: RATING_PAGE_DATA.benefits.corporateBenefits.slice(0, 6).map((benefit, i) => ({
+      title: `Benefit 0${i + 1}`,
       text: benefit,
     })),
     ctaLabel: 'View Rated Companies',
     ctaTo: ROUTES.COMPANIES,
   },
   'process-eligibility-and-faqs': {
-    eyebrow: 'GreenCo Rating • Certification Pathway',
+    eyebrow: 'GreenCo Rating',
     title: 'Process, Eligibility & FAQs',
     description:
-      'Step-by-step 6-stage registration, site assessment, validity, and common eligibility questions.',
+      'Step-by-step registration, training, site assessment, certification award, and sustenance review pathway.',
     category: 'GreenCo Rating',
     categoryPath: ROUTES.RATING,
-    metrics: [
-      { value: '6 Stages', label: 'Certification Workflow' },
-      { value: '3–5 Mos', label: 'Typical Completion Cycle' },
-      { value: '10–25', label: 'Cross-Functional Team Size' },
-      { value: '3 Years', label: 'Plaque & Rating Validity' },
+    overviewHeading: 'Certification Pathway & Eligibility',
+    overviewParagraphs: [
+      'Manufacturing plants, Indian Railway units, airports, and service campuses are eligible to apply for GreenCo Rating.',
+      'The certification pathway combines capacity-building training, handholding visits, independent on-site assessment, and annual sustenance reviews.',
     ],
-    highlights: RATING_PAGE_DATA.process.steps.map((s) => ({
+    focusHeading: 'Certification Stages',
+    focusItems: RATING_PAGE_DATA.process.steps.map((s) => ({
       title: `${s.step}. ${s.title}`,
       text: s.summary,
     })),
-    ctaLabel: 'Register Your Facility',
+    ctaLabel: 'Apply for GreenCo Rating',
     ctaTo: `${ROUTES.CONTACT}?service=GreenCo+Rating+Application`,
   },
   'greenco-lite': {
-    eyebrow: 'GreenCo Rating • Emerging Units',
+    eyebrow: 'GreenCo Rating',
     title: 'GreenCo Lite & State Programs',
     description:
-      'Streamlined rating pathway and State Pollution Control Board (RSPCB & KSPCB) partnerships for emerging industrial units.',
+      'Streamlined rating pathway and State Pollution Control Board (RSPCB & KSPCB) collaborations for emerging industrial units.',
     category: 'GreenCo Rating',
     categoryPath: ROUTES.RATING,
-    metrics: [
-      { value: '150', label: 'SMEs Working on Rating' },
-      { value: '120', label: 'GreenCo Rated SMEs' },
-      { value: '₹35M / yr', label: 'Annual SME Savings' },
-      { value: '2 MoUs', label: 'RSPCB & KSPCB Alliances' },
+    overviewHeading: 'State Regulatory Collaborations',
+    overviewParagraphs: [
+      RATING_PAGE_DATA.statePrograms.rspcb.summary,
+      RATING_PAGE_DATA.statePrograms.kspcb.summary,
     ],
-    highlights: [
+    focusHeading: 'State Program Highlights',
+    focusItems: [
       {
         title: RATING_PAGE_DATA.statePrograms.rspcb.name,
-        text: RATING_PAGE_DATA.statePrograms.rspcb.summary,
+        text: RATING_PAGE_DATA.statePrograms.rspcb.extraPrivileges.join(' '),
       },
       {
         title: RATING_PAGE_DATA.statePrograms.kspcb.name,
@@ -208,19 +214,19 @@ export const TOPIC_MICROSITES = {
 
   // 3. Solutions & Services
   'sustainability-strategy': {
-    eyebrow: 'Solutions & Services • Strategy',
+    eyebrow: 'Solutions & Services',
     title: 'Sustainability Strategy',
     description:
       'Tailored green roadmaps, corporate resource efficiency blueprints, and organizational decarbonization planning.',
     category: 'Solutions & Services',
     categoryPath: ROUTES.SOLUTIONS,
-    metrics: [
-      { value: '6', label: 'Core Advisory Practices' },
-      { value: 'ISO', label: 'Standards-Aligned Methodologies' },
-      { value: 'Scope 1–3', label: 'Full Value-Chain Coverage' },
-      { value: 'Pan-India', label: 'On-Site Engineering Support' },
+    overviewHeading: 'Advisory Practice Overview',
+    overviewParagraphs: [
+      CERTIFICATIONS_AND_SERVICES_DATA.servicesDescription,
+      'CII-Godrej GBC works directly with corporate leadership and plant teams to align capital allocation with long-term environmental targets.',
     ],
-    highlights: CERTIFICATIONS_AND_SERVICES_DATA.services.slice(0, 3).map((s) => ({
+    focusHeading: 'Strategy Offerings',
+    focusItems: CERTIFICATIONS_AND_SERVICES_DATA.services.slice(0, 3).map((s) => ({
       title: s.title,
       text: s.summary,
     })),
@@ -228,19 +234,19 @@ export const TOPIC_MICROSITES = {
     ctaTo: `${ROUTES.CONTACT}?service=Green+Strategy+and+Roadmap`,
   },
   'net-zero-and-decarbonisation': {
-    eyebrow: 'Solutions & Services • Decarbonization',
+    eyebrow: 'Solutions & Services',
     title: 'Net Zero & Decarbonisation',
     description:
       'Net Zero Operational Carbon verification, Science Based Targets roadmaps, GHG accounting, and CBAM readiness.',
     category: 'Solutions & Services',
     categoryPath: ROUTES.SOLUTIONS,
-    metrics: [
-      { value: '20.4 GWp', label: 'Renewable Energy Enabled' },
-      { value: 'Scope 1 & 2', label: 'Operational Net Zero Verification' },
-      { value: 'CBAM', label: 'Export Compliance Readiness' },
-      { value: 'SBTi', label: 'Multi-Horizon Pathways' },
+    overviewHeading: 'Operational Decarbonization Pathways',
+    overviewParagraphs: [
+      CERTIFICATIONS_AND_SERVICES_DATA.certifications[2].description,
+      'Advisory engagements cover Scope 1, 2, and 3 baseline auditing, renewable energy transition, and export compliance readiness.',
     ],
-    highlights: [
+    focusHeading: 'Decarbonization Services',
+    focusItems: [
       {
         title: CERTIFICATIONS_AND_SERVICES_DATA.certifications[2].title,
         text: CERTIFICATIONS_AND_SERVICES_DATA.certifications[2].description,
@@ -258,19 +264,19 @@ export const TOPIC_MICROSITES = {
     ctaTo: `${ROUTES.CONTACT}?service=Net+Zero+Roadmap`,
   },
   'water-waste-and-circularity': {
-    eyebrow: 'Solutions & Services • Circularity',
+    eyebrow: 'Solutions & Services',
     title: 'Water, Waste & Circularity',
     description:
       'Zero Waste to Landfill and Water Neutrality facility certifications advancing closed-loop industrial operations.',
     category: 'Solutions & Services',
     categoryPath: ROUTES.SOLUTIONS,
-    metrics: [
-      { value: '99%+', label: 'Landfill Diversion Target' },
-      { value: 'Water+', label: 'Watershed & Recycling Stewardship' },
-      { value: 'Closed-Loop', label: 'Material & Effluent Recovery' },
-      { value: 'Verified', label: 'Third-Party Site Audit' },
+    overviewHeading: 'Circularity & Water Stewardship',
+    overviewParagraphs: [
+      'Standalone facility-level verification pathways recognizing breakthroughs in circular material recovery and water-positive operations.',
+      'Designed to help industrial campuses eliminate landfill dependency and measurably reduce freshwater consumption.',
     ],
-    highlights: [
+    focusHeading: 'Specialized Certifications',
+    focusItems: [
       {
         title: CERTIFICATIONS_AND_SERVICES_DATA.certifications[0].title,
         text: CERTIFICATIONS_AND_SERVICES_DATA.certifications[0].description,
@@ -284,19 +290,19 @@ export const TOPIC_MICROSITES = {
     ctaTo: `${ROUTES.CONTACT}?service=Zero+Waste+%26+Water+Neutrality`,
   },
   'lca-carbon-and-supply-chain': {
-    eyebrow: 'Solutions & Services • Life-Cycle & Risk',
+    eyebrow: 'Solutions & Services',
     title: 'LCA, Carbon & Supply Chain',
     description:
-      'ISO-aligned Life Cycle Assessment, Scope 1–3 GHG inventorization, climate risk modeling, and green procurement.',
+      'ISO-aligned Life Cycle Assessment, corporate GHG inventorization, climate risk modeling, and green procurement.',
     category: 'Solutions & Services',
     categoryPath: ROUTES.SOLUTIONS,
-    metrics: [
-      { value: 'ISO 14040', label: 'Life Cycle Assessment Standard' },
-      { value: 'Scope 1–3', label: 'Corporate GHG Inventorization' },
-      { value: 'Physical', label: '& Transition Climate Risk' },
-      { value: 'CBAM', label: 'Embedded Emissions Accounting' },
+    overviewHeading: 'Life-Cycle & Value-Chain Assessment',
+    overviewParagraphs: [
+      'Quantifying cradle-to-gate and cradle-to-grave environmental footprints enables enterprises to target high-impact emission hotspots.',
+      'Climate risk modeling and supply chain assessments strengthen operational resilience across manufacturing plants and logistics networks.',
     ],
-    highlights: [
+    focusHeading: 'Technical Services',
+    focusItems: [
       CERTIFICATIONS_AND_SERVICES_DATA.services[0],
       CERTIFICATIONS_AND_SERVICES_DATA.services[4],
       CERTIFICATIONS_AND_SERVICES_DATA.services[5],
@@ -308,26 +314,26 @@ export const TOPIC_MICROSITES = {
     ctaTo: `${ROUTES.CONTACT}?service=Life+Cycle+Assessment+(LCA)`,
   },
   'training-and-implementation': {
-    eyebrow: 'Solutions & Services • Capability Building',
+    eyebrow: 'Solutions & Services',
     title: 'Training & Implementation',
     description:
       'Capacity building workshops, CII e-learning courses, and accredited GreenCo facilitator implementation support.',
     category: 'Solutions & Services',
     categoryPath: ROUTES.SOLUTIONS,
-    metrics: [
-      { value: '2-Day', label: 'Advanced Plant Training' },
-      { value: '135', label: 'Accredited GreenCo Facilitators' },
-      { value: 'On-Site', label: 'Handholding Implementation Visits' },
-      { value: 'CII eLearn', label: 'Digital Sustainability Modules' },
+    overviewHeading: 'Building Internal Plant Capability',
+    overviewParagraphs: [
+      'CII-Godrej GBC conducts structured training workshops covering GreenCo parameters, measurement templates, and global case studies.',
+      'Accredited GreenCo facilitators partner with facilities to structure data, identify engineering opportunities, and prepare for final assessment.',
     ],
-    highlights: [
+    focusHeading: 'Training & Handholding Support',
+    focusItems: [
       {
-        title: 'Cross-Functional Team (CFT) Training',
-        text: 'Intensive 2-day workshops aligning plant engineering, EHS, and procurement teams on Version 3 criteria.',
+        title: 'Cross-Functional Team Workshops',
+        text: 'Aligning plant engineering, EHS, operations, and procurement teams on GreenCo Version 3 criteria.',
       },
       {
-        title: 'Accredited Facilitator Support',
-        text: `${FACILITATORS_DIRECTORY.length} CII Certified GreenCo Facilitators supporting units nationwide.`,
+        title: 'Accredited Facilitator Guidance',
+        text: 'Certified professionals supporting units from baseline gap analysis through final assessment readiness.',
       },
     ],
     ctaLabel: 'Browse Accredited Facilitators',
@@ -336,165 +342,174 @@ export const TOPIC_MICROSITES = {
 
   // 4. Impact & Initiatives
   'impact-dashboard': {
-    eyebrow: 'Impact & Initiatives • National Scorecard',
+    eyebrow: 'Impact & Initiatives',
     title: 'Impact Dashboard',
     description:
-      'Interactive national scorecard of GHG mitigation, energy conservation, water savings, and ₹5,136 Cr monetary gains.',
+      'National environmental scorecard tracking climate mitigation, energy conservation, water stewardship, and circularity.',
     category: 'Impact & Initiatives',
     categoryPath: ROUTES.IMPACT,
-    metrics: NATIONAL_SCORECARD_DATA.chapters.map((c) => ({
-      value: `${c.headlineMetric.value} ${c.headlineMetric.unit}`,
-      label: c.title,
-    })),
-    highlights: NATIONAL_SCORECARD_DATA.chapters.map((c) => ({
-      title: `${c.code} — ${c.title}`,
-      text: c.tagline,
-    })),
+    overviewHeading: 'Measurable Ecological Outcomes',
+    overviewParagraphs: [
+      'GreenCo-rated facilities track and verify operational improvements across energy, carbon emissions, freshwater use, and material circularity.',
+      'Continuous benchmarking enables Indian industry to pair ecological stewardship with long-term operational efficiency.',
+    ],
+    focusHeading: 'Core Impact Dimensions',
+    focusItems: [
+      {
+        title: 'Climate & Decarbonization',
+        text: 'Sustained reduction in operational Scope 1 and Scope 2 greenhouse gas intensity across manufacturing and service campuses.',
+      },
+      {
+        title: 'Energy & Renewable Transition',
+        text: 'Accelerated adoption of solar, wind, and energy-efficiency retrofits across industrial plants.',
+      },
+      {
+        title: 'Water & Circularity',
+        text: 'Closed-loop effluent recycling, rainwater harvesting, and diversion of industrial waste from landfills.',
+      },
+    ],
     ctaLabel: 'Explore Full Impact Page',
     ctaTo: ROUTES.IMPACT,
   },
   'sector-wise-impact': {
-    eyebrow: 'Impact & Initiatives • Sector Adoption',
+    eyebrow: 'Impact & Initiatives',
     title: 'Sector-Wise Impact',
     description:
       'Adoption outcomes across manufacturing, Indian Railways workshops, public sector enterprises, and SMEs.',
     category: 'Impact & Initiatives',
     categoryPath: ROUTES.IMPACT,
-    metrics: [
-      { value: '1,000+', label: 'Rated Plants & Campuses' },
-      { value: '102', label: 'Indian Railway Units Certified' },
-      { value: '120', label: 'GreenCo Rated SMEs' },
-      { value: '20+', label: 'Industrial Sectors Covered' },
+    overviewHeading: 'Cross-Sectoral Adoption',
+    overviewParagraphs: [
+      'GreenCo serves diverse industrial and service sectors—from heavy manufacturing and automotive to pharmaceuticals, railways, and aviation campuses.',
+      'Sector-specific benchmarking helps facilities adopt proven resource-conservation practices tailored to their operational profile.',
     ],
-    highlights: (RATING_PAGE_DATA.eligibleSectors || []).slice(0, 6).map((sector) => ({
-      title: typeof sector === 'string' ? sector : sector.name || sector.title,
-      text:
-        typeof sector === 'string'
-          ? 'Active sector participating in CII-GreenCo life-cycle environmental rating.'
-          : sector.description || 'Active sector participating in CII-GreenCo environmental rating.',
+    focusHeading: 'Key Participating Sectors',
+    focusItems: RATING_PAGE_DATA.eligibleSectors.slice(0, 6).map((sector) => ({
+      title: sector,
+      text: 'Active industrial sector participating in CII-GreenCo life-cycle environmental rating.',
     })),
     ctaLabel: 'View Rated Companies Directory',
     ctaTo: ROUTES.COMPANIES,
   },
   'success-stories-and-annual-reports': {
-    eyebrow: 'Impact & Initiatives • Publications',
+    eyebrow: 'Impact & Initiatives',
     title: 'Success Stories & Annual Reports',
     description:
-      'Verified plant transformation stories and multi-year GreenCo Annual Sustainability Reports (2018–2025).',
+      'Verified plant transformation stories and multi-year GreenCo Annual Sustainability Reports.',
     category: 'Impact & Initiatives',
     categoryPath: ROUTES.RESOURCES,
-    metrics: [
-      { value: `${CASE_STUDIES_DATA.length}`, label: 'Verified Plant Case Studies' },
-      { value: '2025', label: 'Latest Annual Report' },
-      { value: '₹5,136 Cr', label: 'Documented Cost Savings' },
-      { value: '1,000+', label: 'Rated Benchmarks' },
+    overviewHeading: 'Documented Industrial Transformation',
+    overviewParagraphs: [
+      'GreenCo Annual Reports and verified plant case studies chronicle practical engineering interventions and sustainability milestones across India.',
+      'Explore annual publications documenting sector-wide progress, awardees, and emerging clean technology trends.',
     ],
-    highlights: RESOURCES_PAGE_DATA.publications.slice(0, 4).map((pub) => ({
-      title: `${pub.title} (${pub.year})`,
+    focusHeading: 'Featured Publications',
+    focusItems: RESOURCES_PAGE_DATA.publications.slice(0, 4).map((pub) => ({
+      title: pub.title,
       text: pub.description || 'Official CII-GreenCo annual sustainability publication.',
     })),
     ctaLabel: 'Browse All Publications',
     ctaTo: `${ROUTES.RESOURCES}#publications`,
   },
   'auto-supply-chain-coalition': {
-    eyebrow: 'Impact & Initiatives • Supply Chain',
+    eyebrow: 'Impact & Initiatives',
     title: 'Auto Supply Chain Coalition',
     description:
       'Collaborative OEM and Tier-1/Tier-2 programmes advancing clean automotive supply chains and state alliances.',
     category: 'Impact & Initiatives',
     categoryPath: ROUTES.INITIATIVES,
-    metrics: [
-      { value: 'OEM + Tier 1', label: 'Supply Chain Alignment' },
-      { value: 'Scope 3', label: 'Upstream Emissions Reduction' },
-      { value: '12', label: 'Regional Peer Forums' },
-      { value: '150+', label: 'SME Suppliers Engaged' },
+    overviewHeading: 'Decarbonizing Automotive Value Chains',
+    overviewParagraphs: [
+      'Leading automotive OEMs partner with CII-Godrej GBC to onboard component suppliers onto the GreenCo Rating System.',
+      'Supplier cohorts receive structured handholding to reduce energy intensity, conserve water, and build Scope 3 transparency.',
     ],
-    highlights: [
+    focusHeading: 'Coalition Focus Areas',
+    focusItems: [
       {
-        title: 'Green Supply Chain Engagement',
-        text: 'OEM leaders partner with CII-Godrej GBC to onboard Tier-1 and Tier-2 automotive component suppliers onto GreenCo.',
+        title: 'OEM & Tier-1 Alignment',
+        text: 'Shared sustainability expectations and technical mentoring across automotive supplier ecosystems.',
       },
       {
-        title: 'State & Industry Alliances',
-        text: 'Joint capacity-building cohorts accelerating energy efficiency, water recycling, and renewable procurement.',
+        title: 'Supplier Capability Building',
+        text: 'Cluster workshops equipping component manufacturers with life-cycle assessment and resource-efficiency tools.',
       },
     ],
     ctaLabel: 'Explore Initiatives',
     ctaTo: ROUTES.INITIATIVES,
   },
   'materials-circularity': {
-    eyebrow: 'Impact & Initiatives • Circular Economy',
+    eyebrow: 'Impact & Initiatives',
     title: 'Materials Circularity',
     description:
       'Closed-loop resource recovery, industrial symbiosis, and Zero Waste to Landfill diversion initiatives.',
     category: 'Impact & Initiatives',
     categoryPath: ROUTES.SOLUTIONS,
-    metrics: [
-      { value: 'Zero Waste', label: 'To Landfill Certification' },
-      { value: 'Circular', label: 'Material Recovery & Reuse' },
-      { value: 'Co-Processing', label: 'Industrial Symbiosis' },
-      { value: 'Verified', label: 'Facility-Level Audit' },
+    overviewHeading: 'Advancing Circular Industrial Systems',
+    overviewParagraphs: [
+      CERTIFICATIONS_AND_SERVICES_DATA.certifications[0].description,
+      'Facilities evaluate raw material conservation, recycled content, packaging optimization, and safe co-processing pathways.',
     ],
-    highlights: [
+    focusHeading: 'Circularity Priorities',
+    focusItems: [
       {
-        title: CERTIFICATIONS_AND_SERVICES_DATA.certifications[0].title,
-        text: CERTIFICATIONS_AND_SERVICES_DATA.certifications[0].description,
+        title: 'Zero Waste to Landfill',
+        text: 'Comprehensive material segregation, composting, recycling, and co-processing to eliminate landfill disposal.',
       },
       {
-        title: 'Life-Cycle Material Stewardship',
-        text: 'Evaluates raw material conservation, recycled content, packaging optimization, and hazardous waste reduction.',
+        title: 'Packaging & Material Stewardship',
+        text: 'Reducing virgin material intensity and redesigning industrial packaging for multi-cycle reuse.',
       },
     ],
     ctaLabel: 'Explore Certifications',
     ctaTo: ROUTES.SOLUTIONS,
   },
   'greenco-forums': {
-    eyebrow: 'Impact & Initiatives • Peer Networks',
+    eyebrow: 'Impact & Initiatives',
     title: 'GreenCo Forums',
     description:
-      '12 regional peer-learning forums across India sharing plant-level energy, water, and waste conservation best practices.',
+      'Regional peer-learning forums across India sharing plant-level energy, water, and waste conservation best practices.',
     category: 'Impact & Initiatives',
     categoryPath: ROUTES.INITIATIVES,
-    metrics: [
-      { value: '12', label: 'Active Regional Forums' },
-      { value: '16+', label: 'Core Participating Companies' },
-      { value: 'Triannual', label: 'Knowledge Exchange Meets' },
-      { value: 'Pan-India', label: 'Industrial Cluster Chapters' },
+    overviewHeading: 'Collaborative Peer Learning',
+    overviewParagraphs: [
+      'GreenCo Forums bring together sustainability leaders and plant engineers across regional industrial corridors.',
+      'Member facilities exchange practical case studies, host plant walkthroughs, and accelerate collective decarbonization.',
     ],
-    highlights: [
+    focusHeading: 'Forum Activities',
+    focusItems: [
       {
-        title: 'Plant-to-Plant Best Practice Sharing',
-        text: 'Cross-sector engineering teams visit benchmark GreenCo Platinum and Platinum+ facilities to replicate proven solutions.',
+        title: 'Plant-to-Plant Walkthroughs',
+        text: 'Cross-sector engineering teams visit benchmark GreenCo-rated facilities to replicate proven solutions.',
       },
       {
-        title: 'Regional Sustainability Chapters',
-        text: 'Forums convene across major industrial corridors to accelerate collective decarbonization.',
+        title: 'Regional Knowledge Exchange',
+        text: 'Regular technical sessions addressing shared regional water, energy, and waste challenges.',
       },
     ],
-    ctaLabel: 'Join a GreenCo Forum',
+    ctaLabel: 'Explore Initiatives',
     ctaTo: ROUTES.INITIATIVES,
   },
   'msme-and-sector-programmes': {
-    eyebrow: 'Impact & Initiatives • MSME Support',
+    eyebrow: 'Impact & Initiatives',
     title: 'MSME & Sector Programmes',
     description:
       'Dedicated support helping small and medium enterprises cut resource intensity and achieve GreenCo certification.',
     category: 'Impact & Initiatives',
     categoryPath: ROUTES.INITIATIVES,
-    metrics: [
-      { value: '150', label: 'SMEs Working on GreenCo' },
-      { value: '120', label: 'GreenCo Rated SMEs' },
-      { value: '₹35M / yr', label: 'Annual SME Cost Savings' },
-      { value: 'Subsidized', label: 'Cluster & SPCB Support' },
+    overviewHeading: 'Empowering Small & Medium Enterprises',
+    overviewParagraphs: [
+      'Tailored MSME programmes guide smaller manufacturing units through baseline measurement, energy conservation, and cost-effective green upgrades.',
+      'Cluster-based handholding and state regulatory partnerships make GreenCo adoption accessible and practical.',
     ],
-    highlights: [
+    focusHeading: 'MSME Support Pathways',
+    focusItems: [
       {
         title: 'Cluster-Based Handholding',
-        text: 'Structured technical assistance enabling MSMEs to measure baselines, cut energy waste, and lower operating costs.',
+        text: 'Structured technical assistance helping MSMEs reduce energy waste and lower operating costs.',
       },
       {
-        title: 'State Pollution Control Board Partnerships',
-        text: 'Collaborative frameworks with RSPCB and KSPCB recognizing GreenCo-rated MSMEs.',
+        title: 'State Board Recognition',
+        text: 'Alignment with State Pollution Control Board incentives for GreenCo-rated enterprises.',
       },
     ],
     ctaLabel: 'Apply for MSME Support',
@@ -503,86 +518,98 @@ export const TOPIC_MICROSITES = {
 
   // 5. Knowledge Centre
   'reports-and-guidelines': {
-    eyebrow: 'Knowledge Centre • Official Manuals',
+    eyebrow: 'Knowledge Centre',
     title: 'Reports & Guidelines',
     description:
       'GreenCo Rating System Version 3 reference manuals, enrollment forms, and facilitator qualification guides.',
     category: 'Knowledge Centre',
     categoryPath: ROUTES.RESOURCES,
-    metrics: [
-      { value: 'Version 3', label: 'Latest Manufacturing Guidelines' },
-      { value: 'PDF', label: 'Official Downloadable Guides' },
-      { value: '2018–2025', label: 'Annual Reports Archive' },
-      { value: 'Open Access', label: 'Free Technical Documentation' },
+    overviewHeading: 'Official Technical Documentation',
+    overviewParagraphs: [
+      'Access official GreenCo Version 3 reference guidelines, unit enrollment forms, and facilitator accreditation criteria.',
+      'These documents provide scoring methodologies, documentation templates, and assessment requirements for participating facilities.',
     ],
-    highlights: RESOURCES_PAGE_DATA.referenceGuides.map((g) => ({
-      title: `${g.title} (${g.format})`,
+    focusHeading: 'Reference Guides',
+    focusItems: RESOURCES_PAGE_DATA.referenceGuides.map((g) => ({
+      title: g.title,
       text: g.description,
     })),
     ctaLabel: 'Open Knowledge Centre',
     ctaTo: `${ROUTES.RESOURCES}#guides`,
   },
   'case-studies-and-toolkits': {
-    eyebrow: 'Knowledge Centre • Case Studies',
+    eyebrow: 'Knowledge Centre',
     title: 'Case Studies & Toolkits',
     description:
-      '128 real-world plant transformation studies and implementation toolkits across Indian manufacturing and services.',
+      'Real-world plant transformation studies and implementation toolkits across Indian manufacturing and services.',
     category: 'Knowledge Centre',
     categoryPath: ROUTES.RESOURCES,
-    metrics: [
-      { value: `${CASE_STUDIES_DATA.length}`, label: 'Verified Case Studies' },
-      { value: '10', label: 'GreenCo Parameter Areas' },
-      { value: 'Multi-Sector', label: 'Auto, Steel, Cement, Pharma, IT' },
-      { value: 'Measurable', label: 'ROI & Resource Payback Data' },
+    overviewHeading: 'Verified Plant Implementation Insights',
+    overviewParagraphs: [
+      'Explore practical sustainability interventions implemented by GreenCo-rated manufacturing and service facilities across India.',
+      'Case studies highlight replicable engineering approaches across energy efficiency, water conservation, and waste reduction.',
     ],
-    highlights: CASE_STUDIES_DATA.slice(0, 6).map((cs) => ({
-      title: cs.title || cs.company || 'GreenCo Case Study',
-      text: cs.summary || cs.sector || 'Verified industrial sustainability implementation.',
-    })),
+    focusHeading: 'Toolkit Focus Areas',
+    focusItems: [
+      {
+        title: 'Energy & Renewable Integration',
+        text: 'Practical blueprints for heat recovery, compressed air optimization, and onsite solar deployment.',
+      },
+      {
+        title: 'Water & Waste Circularity',
+        text: 'Zero liquid discharge configurations, rainwater harvesting, and material recovery workflows.',
+      },
+    ],
     ctaLabel: 'Browse All Case Studies',
     ctaTo: `${ROUTES.RESOURCES}#case-studies`,
   },
   'blogs-and-expert-articles': {
-    eyebrow: 'Knowledge Centre • Accredited Experts',
+    eyebrow: 'Knowledge Centre',
     title: 'Blogs & Expert Articles',
     description:
-      'Insights and technical guidance from 135 CII Certified GreenCo Facilitators and sector specialists.',
+      'Insights and technical guidance from CII Certified GreenCo Facilitators and sector specialists.',
     category: 'Knowledge Centre',
     categoryPath: ROUTES.RESOURCES,
-    metrics: [
-      { value: `${FACILITATORS_DIRECTORY.length}`, label: 'Accredited Facilitators' },
-      { value: 'Oct 2023', label: 'Updated Qualification Criteria' },
-      { value: 'Pan-India', label: 'Sectoral Expert Network' },
-      { value: 'Advisory', label: 'Implementation & Audit Readiness' },
+    overviewHeading: 'Perspectives from Accredited Experts',
+    overviewParagraphs: [
+      'CII Certified GreenCo Facilitators share field insights on life-cycle assessment, decarbonization roadmaps, and audit preparation.',
+      'Connect with accredited professionals across India to support your facility’s sustainability journey.',
     ],
-    highlights: FACILITATORS_DIRECTORY.slice(0, 6).map((f) => ({
-      title: f.name || f.organization || 'CII Certified Facilitator',
-      text: [f.organization, f.city, f.state].filter(Boolean).join(' • ') || 'Accredited GreenCo Facilitator',
-    })),
+    focusHeading: 'Expert Guidance Areas',
+    focusItems: [
+      {
+        title: 'Assessment Readiness',
+        text: 'Structuring cross-functional plant documentation and KPIs aligned with GreenCo Version 3.',
+      },
+      {
+        title: 'Sectoral Decarbonization',
+        text: 'Technical perspectives on CBAM compliance, Scope 3 tracking, and clean process engineering.',
+      },
+    ],
     ctaLabel: 'View Facilitators Directory',
     ctaTo: `${ROUTES.RESOURCES}#facilitators`,
   },
   'videos-and-media-coverage': {
-    eyebrow: 'Knowledge Centre • Media Archive',
+    eyebrow: 'Knowledge Centre',
     title: 'Videos & Media Coverage',
     description:
       'Technical video briefings, GreenCo facility showcases, and national sustainability press highlights.',
     category: 'Knowledge Centre',
     categoryPath: ROUTES.RESOURCES,
-    metrics: [
-      { value: '4+', label: 'Featured Facility Reels' },
-      { value: 'HD Video', label: 'Solar, Wind, Industry & Ecology' },
-      { value: 'Press', label: 'National Media Recognition' },
-      { value: 'Webinars', label: 'Technical Briefings' },
+    overviewHeading: 'Visual Showcases & Press Archive',
+    overviewParagraphs: [
+      'Explore video reels showcasing renewable solar arrays, clean industrial lines, wind energy installations, and campus biodiversity.',
+      'Follow national media coverage of CII GreenCo Summits, state MoUs, and corporate sustainability milestones.',
     ],
-    highlights: [
+    focusHeading: 'Featured Media Tracks',
+    focusItems: [
       {
-        title: 'GreenCo Facility Video Reels',
-        text: 'Visual walkthroughs of renewable solar arrays, clean manufacturing lines, wind power, and campus biodiversity.',
+        title: 'Facility Video Reels',
+        text: 'Visual walkthroughs of benchmark GreenCo-rated plants and renewable energy campuses.',
       },
       {
         title: 'Press & Industry Recognition',
-        text: 'Coverage of CII GreenCo Summit awards, state SPCB MoUs, and corporate net-zero milestones.',
+        text: 'Highlights from national environmental award ceremonies and policy partnerships.',
       },
     ],
     ctaLabel: 'Open Video Archive',
@@ -591,94 +618,94 @@ export const TOPIC_MICROSITES = {
 
   // 6. Events & Engagement
   'summits-and-awards': {
-    eyebrow: 'Events & Engagement • 2026 Flagships',
+    eyebrow: 'Events & Engagement',
     title: 'Summits & Awards',
     description:
-      'CII GreenCo Summit 2026 in New Delhi and the CII National Award for Environmental Best Practices 2026 in Chennai.',
+      'CII GreenCo Summit and the CII National Award for Environmental Best Practices.',
     category: 'Events & Engagement',
     categoryPath: ROUTES.EVENTS,
-    metrics: [
-      { value: '18–19 Jun', label: 'CII GreenCo Summit 2026 (New Delhi)' },
-      { value: '8–9 Oct', label: 'Environmental Best Practices Awards (Chennai)' },
-      { value: 'CXO', label: 'Plenaries & Clean Tech Expo' },
-      { value: 'National', label: 'Plaque & Award Ceremonies' },
+    overviewHeading: 'National Flagship Gatherings',
+    overviewParagraphs: [
+      'CII-Godrej GBC convenes annual national summits and award platforms celebrating industrial ecological leadership across India.',
+      'Events bring together CXOs, plant heads, policymakers, and clean-technology providers.',
     ],
-    highlights: EVENTS_PAGE_DATA.flagshipEvents.map((ev) => ({
-      title: `${ev.title} (${ev.dateRange})`,
+    focusHeading: 'Flagship Platforms',
+    focusItems: EVENTS_PAGE_DATA.flagshipEvents.map((ev) => ({
+      title: ev.title,
       text: `${ev.venue} — ${ev.description}`,
     })),
-    ctaLabel: 'View Full 2026 Calendar',
+    ctaLabel: 'View Full Event Calendar',
     ctaTo: ROUTES.EVENTS,
   },
   'workshops-and-webinars': {
-    eyebrow: 'Events & Engagement • Leagues & Workshops',
+    eyebrow: 'Events & Engagement',
     title: 'Workshops & Webinars',
     description:
-      'CII Indian Green Champions League (IGCL) 2026 and continuous industrial sustainability workshops.',
+      'CII Indian Green Champions League and continuous industrial sustainability workshops.',
     category: 'Events & Engagement',
     categoryPath: ROUTES.EVENTS,
-    metrics: [
-      { value: '23 Apr – 23 May', label: 'IGCL 2026 Online League' },
-      { value: 'Pan-India', label: 'Plant & Engineering Teams' },
-      { value: 'Interactive', label: 'Live Technical Webinars' },
-      { value: 'CII eLearn', label: 'On-Demand Modules' },
+    overviewHeading: 'Interactive Learning & Leagues',
+    overviewParagraphs: [
+      EVENTS_PAGE_DATA.flagshipEvents[0].description,
+      'Focused technical webinars and workshops keep plant teams updated on evolving environmental standards and best practices.',
     ],
-    highlights: [
+    focusHeading: 'Engagement Formats',
+    focusItems: [
       {
         title: EVENTS_PAGE_DATA.flagshipEvents[0].title,
-        text: EVENTS_PAGE_DATA.flagshipEvents[0].description,
+        text: EVENTS_PAGE_DATA.flagshipEvents[0].venue,
       },
       {
         title: 'Technical Sustainability Webinars',
-        text: 'Focused sessions on CBAM readiness, water neutrality, zero waste to landfill, and Scope 3 accounting.',
+        text: 'Live sessions on CBAM readiness, water neutrality, zero waste to landfill, and Scope 3 accounting.',
       },
     ],
     ctaLabel: 'Explore Events & Programs',
     ctaTo: `${ROUTES.EVENTS}#programs`,
   },
   'training-calendar': {
-    eyebrow: 'Events & Engagement • Training Schedule',
+    eyebrow: 'Events & Engagement',
     title: 'Training Calendar',
     description:
-      'Upcoming GreenCo facilitator qualification courses, 2-day advanced plant trainings, and CII e-learning schedules.',
+      'Upcoming GreenCo facilitator qualification courses, advanced plant trainings, and CII e-learning schedules.',
     category: 'Events & Engagement',
     categoryPath: ROUTES.EVENTS,
-    metrics: [
-      { value: '2-Day', label: 'GreenCo Rating Training' },
-      { value: 'Quarterly', label: 'Facilitator Accreditation' },
-      { value: 'Online', label: 'CII eLearning Portal' },
-      { value: 'In-Plant', label: 'Custom Corporate Workshops' },
+    overviewHeading: 'Structured Capability Building',
+    overviewParagraphs: [
+      'Training programmes equip plant teams and sustainability professionals with practical mastery of the GreenCo Rating System.',
+      'Choose from in-plant workshops, facilitator accreditation courses, and CII e-learning modules.',
     ],
-    highlights: [
+    focusHeading: 'Training Tracks',
+    focusItems: [
       {
         title: 'CII GreenCo Facilitator Qualification',
         text: 'Structured training and examination certifying sustainability consultants and plant leads.',
       },
       {
         title: 'On-Site CFT Capacity Building',
-        text: 'Tailored training for 10–25 member cross-functional teams starting their GreenCo rating journey.',
+        text: 'Tailored workshops for cross-functional plant teams starting their GreenCo rating journey.',
       },
     ],
     ctaLabel: 'Request Training Schedule',
     ctaTo: `${ROUTES.CONTACT}?service=Training+%26+Workshop`,
   },
   'past-event-highlights': {
-    eyebrow: 'Events & Engagement • Archive',
+    eyebrow: 'Events & Engagement',
     title: 'Past Event Highlights',
     description:
       'Recaps and milestones from national GreenCo Summits, environmental awards, and waste management conferences.',
     category: 'Events & Engagement',
     categoryPath: ROUTES.EVENTS,
-    metrics: [
-      { value: '1,000+', label: 'Facilities Recognized Since 2011' },
-      { value: 'Annual', label: 'GreenCo Summit Editions' },
-      { value: 'Chennai', label: 'Waste Management Summit' },
-      { value: 'New Delhi', label: 'Bharat Mandapam Flagship' },
+    overviewHeading: 'Milestones & Recognition Archive',
+    overviewParagraphs: [
+      'Over a decade of national summits and award platforms has spotlighted India’s most resource-efficient manufacturing and service campuses.',
+      'Each edition convenes technical tracks, clean-tech exhibitions, and Plaque & Award ceremonies.',
     ],
-    highlights: [
+    focusHeading: 'Archive Highlights',
+    focusItems: [
       {
         title: 'CII GreenCo Summit & Awards',
-        text: 'Annual recognition of Platinum+ and Platinum industrial leaders driving India’s net-zero transition.',
+        text: 'Annual recognition of industrial leaders driving India’s net-zero and circularity transition.',
       },
       {
         title: 'Waste Management & Circularity Summit',
