@@ -84,6 +84,8 @@ export function NavDropdown({ item, isOpen, onToggle, onClose, alignRight = fals
                       <Link
                         to={link.path}
                         role="menuitem"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         onClick={onClose}
                         className="group/link flex items-center justify-between gap-2.5 rounded-lg px-3 py-2 transition-colors duration-150 hover:bg-[#31744c]/8 focus-visible:bg-[#31744c]/8 focus-visible:outline-none"
                       >

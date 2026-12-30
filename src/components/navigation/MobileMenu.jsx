@@ -66,6 +66,8 @@ export function MobileMenu({ isOpen, onClose }) {
                         <Link
                           key={child.label || child.title}
                           to={child.path}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           onClick={handleClose}
                           className="block rounded-[6px] px-3 py-2.5 text-[14px] font-medium text-[#0a0a0a] transition-colors hover:bg-[#f4f4f5]"
                         >
