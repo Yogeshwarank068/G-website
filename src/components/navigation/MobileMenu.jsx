@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -63,16 +62,16 @@ export function MobileMenu({ isOpen, onClose }) {
                   {isExpanded && (
                     <div className="space-y-1 pb-3 pl-3 pr-2 pt-1">
                       {links.map((child) => (
-                        <Link
+                        <a
                           key={child.label || child.title}
-                          to={child.path}
+                          href={child.path ?? child.href ?? '#'}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={handleClose}
                           className="block rounded-[6px] px-3 py-2.5 text-[14px] font-medium text-[#0a0a0a] transition-colors hover:bg-[#f4f4f5]"
                         >
                           {child.label || child.title}
-                        </Link>
+                        </a>
                       ))}
                     </div>
                   )}

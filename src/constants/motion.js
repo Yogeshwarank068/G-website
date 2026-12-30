@@ -17,7 +17,7 @@ export const MOTION_DURATION = {
 
 export const MOTION_VIEWPORT = {
   once: true,
-  amount: 0.18,
+  amount: 'some',
 };
 
 export const PAGE_TRANSITION = {

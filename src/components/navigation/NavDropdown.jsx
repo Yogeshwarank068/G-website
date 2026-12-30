@@ -1,5 +1,4 @@
 import { useId } from 'react';
-import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { DROPDOWN_TRANSITION } from '@/constants/motion';
@@ -63,8 +62,7 @@ export function NavDropdown({ item, isOpen, onToggle, onClose, alignRight = fals
               )}
             >
               {links.map((link) => {
-                const isInternalRoute = Boolean(link.path);
-                const isExternalUrl = Boolean(link.href && link.href.startsWith('http'));
+                const targetUrl = link.path ?? link.href ?? '#';
 
                 const inner = (
                   <>
@@ -80,29 +78,16 @@ export function NavDropdown({ item, isOpen, onToggle, onClose, alignRight = fals
 
                 return (
                   <li key={link.label || link.title} role="none">
-                    {isInternalRoute ? (
-                      <Link
-                        to={link.path}
-                        role="menuitem"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={onClose}
-                        className="group/link flex items-center justify-between gap-2.5 rounded-lg px-3 py-2 transition-colors duration-150 hover:bg-[#31744c]/8 focus-visible:bg-[#31744c]/8 focus-visible:outline-none"
-                      >
-                        {inner}
-                      </Link>
-                    ) : (
-                      <a
-                        href={link.href ?? '#'}
-                        role="menuitem"
-                        target={isExternalUrl ? '_blank' : undefined}
-                        rel={isExternalUrl ? 'noopener noreferrer' : undefined}
-                        onClick={onClose}
-                        className="group/link flex items-center justify-between gap-2.5 rounded-lg px-3 py-2 transition-colors duration-150 hover:bg-[#31744c]/8 focus-visible:bg-[#31744c]/8 focus-visible:outline-none"
-                      >
-                        {inner}
-                      </a>
-                    )}
+                    <a
+                      href={targetUrl}
+                      role="menuitem"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={onClose}
+                      className="group/link flex items-center justify-between gap-2.5 rounded-lg px-3 py-2 transition-colors duration-150 hover:bg-[#31744c]/8 focus-visible:bg-[#31744c]/8 focus-visible:outline-none"
+                    >
+                      {inner}
+                    </a>
                   </li>
                 );
               })}
