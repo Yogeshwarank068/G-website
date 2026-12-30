@@ -43,23 +43,23 @@ export const PRIMARY_NAV_ITEMS = [
     featured: {
       title: 'Council overview & purpose',
       description: 'Make India one of the Global Leaders in Green Businesses.',
-      path: `${ROUTES.ABOUT}#cii-overview`,
+      path: '/explore/council-overview-and-purpose',
     },
     items: [
       {
         label: 'Vision, mission & journey',
         description: 'Building environmental performance benchmarks across Indian industry since 2011.',
-        path: `${ROUTES.ABOUT}#gbc-mission`,
+        path: '/explore/vision-mission-and-journey',
       },
       {
         label: 'Leadership & governance',
         description: 'GreenCo Council leadership, regional counsellors, and career opportunities.',
-        path: `${ROUTES.ABOUT}#careers`,
+        path: '/explore/leadership-and-governance',
       },
       {
         label: 'CII Green Business Centre',
         description: 'CII-Sohrabji Godrej Green Business Centre institutional roots and mandate.',
-        path: `${ROUTES.ABOUT}#gbc-mission`,
+        path: '/explore/cii-green-business-centre',
       },
     ],
   },
@@ -71,22 +71,22 @@ export const PRIMARY_NAV_ITEMS = [
       {
         label: 'Framework & criteria',
         description: '1,000-point life-cycle evaluation across 10 holistic environmental parameters.',
-        path: `${ROUTES.RATING}#framework`,
+        path: '/explore/framework-and-criteria',
       },
       {
         label: 'Rating levels & benefits',
         description: 'Bronze to Platinum+ certification tiers, resource savings, and scorecard gains.',
-        path: `${ROUTES.RATING}#scorecard`,
+        path: '/explore/rating-levels-and-benefits',
       },
       {
         label: 'Process, eligibility & FAQs',
         description: 'Step-by-step registration, site assessment, validity, and common questions.',
-        path: `${ROUTES.RATING}#process`,
+        path: '/explore/process-eligibility-and-faqs',
       },
       {
         label: 'GreenCo Lite',
         description: 'Streamlined rating pathway and state SPCB partnerships for emerging units.',
-        path: `${ROUTES.RATING}#programs`,
+        path: '/explore/greenco-lite',
       },
       {
         label: 'Apply / register',
@@ -103,27 +103,27 @@ export const PRIMARY_NAV_ITEMS = [
       {
         label: 'Sustainability strategy',
         description: 'Tailored green roadmaps and organizational decarbonization planning.',
-        path: `${ROUTES.SOLUTIONS}#advisory`,
+        path: '/explore/sustainability-strategy',
       },
       {
         label: 'Net zero & decarbonisation',
         description: 'Net Zero Operational Carbon verification, GHG accounting, and CBAM readiness.',
-        path: `${ROUTES.SOLUTIONS}#certifications`,
+        path: '/explore/net-zero-and-decarbonisation',
       },
       {
         label: 'Water, waste & circularity',
         description: 'Zero Waste to Landfill and Water Neutrality facility certifications.',
-        path: `${ROUTES.SOLUTIONS}#certifications`,
+        path: '/explore/water-waste-and-circularity',
       },
       {
         label: 'LCA, carbon & supply chain',
         description: 'ISO-aligned Life Cycle Assessment, climate risk, and green procurement.',
-        path: `${ROUTES.SOLUTIONS}#advisory`,
+        path: '/explore/lca-carbon-and-supply-chain',
       },
       {
         label: 'Training & implementation',
         description: 'Capacity building and accredited GreenCo facilitator implementation support.',
-        path: `${ROUTES.SOLUTIONS}#training`,
+        path: '/explore/training-and-implementation',
       },
     ],
   },
@@ -135,7 +135,7 @@ export const PRIMARY_NAV_ITEMS = [
       {
         label: 'Impact dashboard',
         description: 'Interactive national scorecard of GHG, energy, water, and monetary savings.',
-        path: `${ROUTES.IMPACT}#dashboard`,
+        path: '/explore/impact-dashboard',
       },
       {
         label: 'Rated company directory',
@@ -145,32 +145,32 @@ export const PRIMARY_NAV_ITEMS = [
       {
         label: 'Sector-wise impact',
         description: 'Adoption outcomes across manufacturing, railways, PSUs, and SMEs.',
-        path: `${ROUTES.IMPACT}#adoption`,
+        path: '/explore/sector-wise-impact',
       },
       {
         label: 'Success stories & annual reports',
         description: 'Verified publications and multi-year industrial sustainability reports.',
-        path: `${ROUTES.RESOURCES}#publications`,
+        path: '/explore/success-stories-and-annual-reports',
       },
       {
         label: 'Auto supply chain coalition',
         description: 'Collaborative programmes advancing clean supply chains and state alliances.',
-        path: `${ROUTES.INITIATIVES}#partnerships`,
+        path: '/explore/auto-supply-chain-coalition',
       },
       {
         label: 'Materials circularity',
         description: 'Closed-loop resource recovery and landfill diversion initiatives.',
-        path: `${ROUTES.SOLUTIONS}#certifications`,
+        path: '/explore/materials-circularity',
       },
       {
         label: 'GreenCo Forums',
         description: '12 regional peer-learning forums sharing plant-level conservation practices.',
-        path: `${ROUTES.INITIATIVES}#forums`,
+        path: '/explore/greenco-forums',
       },
       {
         label: 'MSME & sector programmes',
         description: 'Dedicated support helping small and medium enterprises cut resource intensity.',
-        path: `${ROUTES.INITIATIVES}#msme`,
+        path: '/explore/msme-and-sector-programmes',
       },
     ],
   },
@@ -181,23 +181,23 @@ export const PRIMARY_NAV_ITEMS = [
     featured: {
       title: 'Reports & guidelines',
       description: 'GreenCo Rating System v3 reference manuals and technical guides.',
-      path: `${ROUTES.RESOURCES}#guides`,
+      path: '/explore/reports-and-guidelines',
     },
     items: [
       {
         label: 'Case studies & toolkits',
         description: 'Real-world plant transformation studies and implementation toolkits.',
-        path: `${ROUTES.RESOURCES}#case-studies`,
+        path: '/explore/case-studies-and-toolkits',
       },
       {
         label: 'Blogs and expert articles',
         description: 'Insights from CII certified GreenCo facilitators and sector specialists.',
-        path: `${ROUTES.RESOURCES}#facilitators`,
+        path: '/explore/blogs-and-expert-articles',
       },
       {
         label: 'Videos & media coverage',
         description: 'Technical video briefings, facility showcases, and press highlights.',
-        path: `${ROUTES.RESOURCES}#videos`,
+        path: '/explore/videos-and-media-coverage',
       },
     ],
   },
@@ -208,23 +208,23 @@ export const PRIMARY_NAV_ITEMS = [
     featured: {
       title: 'Summits & awards',
       description: 'CII GreenCo Summit 2026 and Environmental Best Practices Awards.',
-      path: `${ROUTES.EVENTS}#calendar`,
+      path: '/explore/summits-and-awards',
     },
     items: [
       {
         label: 'Workshops & webinars',
         description: 'Indian Green Champions League and continuous sustainability workshops.',
-        path: `${ROUTES.EVENTS}#programs`,
+        path: '/explore/workshops-and-webinars',
       },
       {
         label: 'Training calendar',
         description: 'Upcoming facilitator certification courses and plant training schedules.',
-        path: `${ROUTES.EVENTS}#programs`,
+        path: '/explore/training-calendar',
       },
       {
         label: 'Past event highlights',
         description: 'Recaps from national summits, awards, and waste management conferences.',
-        path: `${ROUTES.EVENTS}#calendar`,
+        path: '/explore/past-event-highlights',
       },
     ],
   },

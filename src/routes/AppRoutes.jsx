@@ -14,6 +14,7 @@ const CompaniesPage = lazy(() => import('@/pages/Companies/CompaniesPage'));
 const ResourcesPage = lazy(() => import('@/pages/Resources/ResourcesPage'));
 const EventsPage = lazy(() => import('@/pages/Events/EventsPage'));
 const ContactPage = lazy(() => import('@/pages/Contact/ContactPage'));
+const TopicMicrositePage = lazy(() => import('@/pages/Topic/TopicMicrositePage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFound/NotFoundPage'));
 
 /**
@@ -34,6 +35,7 @@ export function AppRoutes() {
           <Route path={ROUTES.RESOURCES} element={<ResourcesPage />} />
           <Route path={ROUTES.EVENTS} element={<EventsPage />} />
           <Route path={ROUTES.CONTACT} element={<ContactPage />} />
+          <Route path={ROUTES.TOPIC} element={<TopicMicrositePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

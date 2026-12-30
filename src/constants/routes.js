@@ -12,4 +12,5 @@ export const ROUTES = {
   RESOURCES: '/resources',
   EVENTS: '/events',
   CONTACT: '/contact',
+  TOPIC: '/explore/:slug',
 };
